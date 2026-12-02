@@ -47,6 +47,17 @@ def load_config(config_path: str) -> dict:
         return yaml.safe_load(f) or {}
 
 
+def parse_arg_heads(argheads: str) -> list[dict]:
+    """Gold arguments of a predicate from its UP:ARGHEADS value ("ROLE:id|..."), as role and 0-based word index."""
+    if argheads == "_":
+        return []
+    arguments = []
+    for arghead in argheads.split("|"):
+        role, word_id = arghead.rsplit(":", 1)
+        arguments.append({"role": role, "head": int(word_id) - 1})
+    return arguments
+
+
 class SemanticRoleDataset:
     def __init__(self, data_filepath: str):
         self.filepath = os.path.abspath(data_filepath)
@@ -91,11 +102,13 @@ class SemanticRoleDataset:
 
                 token = cols[1]
                 pred = cols[8]
+                argheads = cols[9]
                 argspans = cols[10]
 
                 current.append({
                     "token": token,
                     "pred": pred,
+                    "argheads": argheads,
                     "argspans": argspans
                 })
 
@@ -154,7 +167,8 @@ class SemanticRoleDataset:
 
                     examples.append({
                         "tokens": marked_tokens,
-                        "labels": marked_labels
+                        "labels": marked_labels,
+                        "arg_heads": parse_arg_heads(w["argheads"]),
                     })
 
         return examples
@@ -268,7 +282,11 @@ class SemanticRoleLabeler:
 
     def preprocess_dataset(self, dataset: SemanticRoleDataset, label_all_subwords: bool = False) -> Dataset:
         filepath = dataset.filepath
-        dataset = Dataset.from_list(dataset.examples)
+        # Only the tokens and labels are model inputs (the gold argument heads are for evaluation)
+        dataset = Dataset.from_list([
+            {"tokens": example["tokens"], "labels": example["labels"]}
+            for example in dataset.examples
+        ])
         dataset = dataset.map(
             lambda x: self.tokenize_and_align(x, label_all_subwords=label_all_subwords),
             batched=False
