@@ -7,23 +7,28 @@ import sys
 import warnings
 
 import matplotlib.pyplot as plt
+import yaml
 from datasets import Dataset
 from transformers import (AutoModelForTokenClassification, AutoTokenizer,
                           DataCollatorForTokenClassification, Trainer,
                           TrainingArguments)
 from transformers.utils import logging as hf_logging
 
-from .constants import (BEGINNING_TAG, DEFAULT_BASE_MODEL, DEFAULT_TEST_DATA,
-                        DEFAULT_TRAIN_DATA, DEFAULT_VALIDATION_DATA,
-                        END_PREDICATE_TOKEN, INSIDE_TAG, NULL_SRL_TAG,
-                        START_PREDICATE_TOKEN)
+from .constants import (BEGINNING_TAG, DEFAULT_BASE_MODEL, DEFAULT_SPAN_MODE,
+                        DEFAULT_TEST_DATA, DEFAULT_TRAIN_DATA,
+                        DEFAULT_VALIDATION_DATA, END_PREDICATE_TOKEN,
+                        INSIDE_TAG, NULL_SRL_TAG, SPAN_MODES,
+                        START_PREDICATE_TOKEN, SUBTREE_SPAN_MODE)
 from .metrics import srl_metrics
 from .paths import default_model_outdir
+from .spans import merge_multiword_tokens as merge_tokens
+from .spans import subtree_spans
 
 LOG_FORMAT = "%(asctime)s %(name)s %(levelname)s: %(message)s"
 logger = logging.getLogger(__name__)
 
 SRL_BASE_MODEL = DEFAULT_BASE_MODEL
+TRAIN_CONFIG_FILENAME = "train_config.yml"
 
 
 class LineBufferedWriter:
@@ -47,6 +52,12 @@ def load_config(config_path: str) -> dict:
         return yaml.safe_load(f) or {}
 
 
+def save_config(config: dict, config_path: str) -> None:
+    with open(config_path, 'w') as f:
+        yaml.safe_dump(config, f, sort_keys=False, allow_unicode=True)
+    logger.info(f"Training config saved to {config_path}")
+
+
 def parse_arg_heads(argheads: str) -> list[dict]:
     """Gold arguments of a predicate from its UP:ARGHEADS value ("ROLE:id|..."), as role and 0-based word index."""
     if argheads == "_":
@@ -59,15 +70,30 @@ def parse_arg_heads(argheads: str) -> list[dict]:
 
 
 class SemanticRoleDataset:
-    def __init__(self, data_filepath: str):
+    """Predicate examples of a .conllup file (UD + Universal Propositions).
+
+    span_mode: "original" (gold argument spans as annotated) or "subtree" (each argument span extended to its
+        whole syntactic phrase).
+    merge_multiword_tokens: replace the words of each multiword token (e.g. "zu" + "dem") by its surface form ("zum").
+    """
+    def __init__(self, data_filepath: str, span_mode: str = DEFAULT_SPAN_MODE, merge_multiword_tokens: bool = False):
+        if span_mode not in SPAN_MODES:
+            raise ValueError(f"Unknown span_mode '{span_mode}'; expected one of {SPAN_MODES}")
         self.filepath = os.path.abspath(data_filepath)
+        self.span_mode = span_mode
+        self.merge_multiword_tokens = merge_multiword_tokens
         self.examples = self.load_data()
         self.labels = self.get_labels()
 
     def load_data(self) -> list:
-        logger.info(f"Loading data from {self.filepath}")
+        logger.info(f"Loading data from {self.filepath} (span mode: {self.span_mode}, "
+                    f"multiword tokens {'merged' if self.merge_multiword_tokens else 'split'})")
         sentences = self.read_conllup(self.filepath)
-        examples = self.extract_predicate_examples(sentences)
+        examples = self.extract_predicate_examples(
+            sentences=sentences,
+            span_mode=self.span_mode,
+            merge_multiword_tokens=self.merge_multiword_tokens,
+        )
         return examples
 
     def get_labels(self) -> set:
@@ -77,18 +103,19 @@ class SemanticRoleDataset:
         return label_set
 
     @staticmethod
-    def read_conllup(path):
+    def read_conllup(path) -> list[dict]:
+        """Sentences as {"words": [...], "multiword_tokens": [(first word, last word, surface form), ...]}."""
         sentences = []
-        current = []
+        words, multiword_tokens = [], []
 
         with open(path, encoding="utf-8") as f:
             for line in f:
                 line = line.strip()
 
                 if not line:
-                    if current:
-                        sentences.append(current)
-                        current = []
+                    if words:
+                        sentences.append({"words": words, "multiword_tokens": multiword_tokens})
+                        words, multiword_tokens = [], []
                     continue
 
                 if line.startswith("#"):
@@ -96,80 +123,95 @@ class SemanticRoleDataset:
 
                 cols = line.split("\t")
 
-                # skip multiword tokens like "6-7 im"
+                # multiword tokens like "6-7 im": their words follow on lines of their own
                 if "-" in cols[0]:
+                    first, last = map(int, cols[0].split("-"))
+                    multiword_tokens.append((first - 1, last - 1, cols[1]))
                     continue
 
-                token = cols[1]
-                pred = cols[8]
-                argheads = cols[9]
-                argspans = cols[10]
-
-                current.append({
-                    "token": token,
-                    "pred": pred,
-                    "argheads": argheads,
-                    "argspans": argspans
+                head = int(cols[6]) if cols[6] not in ("_", "0") else None
+                words.append({
+                    "token": cols[1],
+                    "upos": cols[3],
+                    "head": head - 1 if head is not None else None,
+                    "deprel": cols[7],
+                    "pred": cols[8],
+                    "argheads": cols[9],
+                    "argspans": cols[10],
                 })
 
+        if words:
+            sentences.append({"words": words, "multiword_tokens": multiword_tokens})
         return sentences
 
     @staticmethod
-    def extract_predicate_examples(sentences):
+    def extract_predicate_examples(sentences: list[dict],
+                                   span_mode: str = DEFAULT_SPAN_MODE,
+                                   merge_multiword_tokens: bool = False,
+                                   ) -> list[dict]:
+        """One example per predicate: predicate-marked tokens, one BIO label per token,
+        and gold argument head indices."""
         examples = []
 
         for sent in sentences:
-            tokens = [w["token"] for w in sent]
+            words = sent["words"]
+            tokens = [w["token"] for w in words]
 
             # find predicates
-            for i, w in enumerate(sent):
-                if w["pred"] != "_":
-                    predicate_index = i
-                    argspans = w["argspans"]
+            for predicate_index, w in enumerate(words):
+                if w["pred"] == "_":
+                    continue
+                arg_heads = parse_arg_heads(w["argheads"])
 
-                    labels = [NULL_SRL_TAG] * len(tokens)
+                spans = []
+                if w["argspans"] != "_":
+                    for span in w["argspans"].split("|"):
+                        role, positions = span.rsplit(":", 1)
+                        start, end = map(int, positions.split("-"))
+                        # convert 1-based → 0-based
+                        spans.append((role, start - 1, end - 1))
+                if span_mode == SUBTREE_SPAN_MODE:
+                    spans = subtree_spans(words, predicate_index, spans)
 
-                    # mark predicate
-                    labels[predicate_index] = f"{BEGINNING_TAG}-V"
+                labels = [NULL_SRL_TAG] * len(tokens)
 
-                    if argspans != "_":
-                        spans = argspans.split("|")
+                # mark predicate
+                labels[predicate_index] = f"{BEGINNING_TAG}-V"
 
-                        for span in spans:
-                            role, positions = span.split(":")
-                            start, end = map(int, positions.split("-"))
+                for role, start, end in spans:
+                    labels[start] = f"{BEGINNING_TAG}-{role}"
+                    for j in range(start + 1, end + 1):
+                        labels[j] = f"{INSIDE_TAG}-{role}"
 
-                            # convert 1-based → 0-based
-                            start -= 1
-                            end -= 1
+                example_tokens, pred_idx = tokens, predicate_index
+                if merge_multiword_tokens and sent["multiword_tokens"]:
+                    example_tokens, labels, index_map = merge_tokens(tokens, labels, sent["multiword_tokens"])
+                    pred_idx = index_map[predicate_index]
+                    arg_heads = [{**arg, "head": index_map[arg["head"]]} for arg in arg_heads]
 
-                            labels[start] = f"{BEGINNING_TAG}-{role}"
-                            for j in range(start + 1, end + 1):
-                                labels[j] = f"{INSIDE_TAG}-{role}"
+                # insert predicate markers
+                marked_tokens = []
+                marked_labels = []
 
-                    # insert predicate markers
-                    marked_tokens = []
-                    marked_labels = []
+                for idx, token in enumerate(example_tokens):
+                    if idx == pred_idx:
+                        marked_tokens.append(START_PREDICATE_TOKEN)
+                        marked_labels.append(NULL_SRL_TAG)
 
-                    for idx, token in enumerate(tokens):
-                        if idx == predicate_index:
-                            marked_tokens.append(START_PREDICATE_TOKEN)
-                            marked_labels.append(NULL_SRL_TAG)
+                        marked_tokens.append(token)
+                        marked_labels.append(labels[idx])
 
-                            marked_tokens.append(token)
-                            marked_labels.append(labels[idx])
+                        marked_tokens.append(END_PREDICATE_TOKEN)
+                        marked_labels.append(NULL_SRL_TAG)
+                    else:
+                        marked_tokens.append(token)
+                        marked_labels.append(labels[idx])
 
-                            marked_tokens.append(END_PREDICATE_TOKEN)
-                            marked_labels.append(NULL_SRL_TAG)
-                        else:
-                            marked_tokens.append(token)
-                            marked_labels.append(labels[idx])
-
-                    examples.append({
-                        "tokens": marked_tokens,
-                        "labels": marked_labels,
-                        "arg_heads": parse_arg_heads(w["argheads"]),
-                    })
+                examples.append({
+                    "tokens": marked_tokens,
+                    "labels": marked_labels,
+                    "arg_heads": arg_heads,
+                })
 
         return examples
 
@@ -182,6 +224,8 @@ class SemanticRoleLabeler:
                  model_outdir: str = None,
                  base_model: str = SRL_BASE_MODEL,
                  label_all_subwords: bool = False,
+                 span_mode: str = DEFAULT_SPAN_MODE,
+                 merge_multiword_tokens: bool = False,
                  ):
         # Set model output directory (default: <DEFAULT_OUTDIR_ROOT>/<base model>)
         if model_outdir is None:
@@ -193,6 +237,8 @@ class SemanticRoleLabeler:
         logger.info("Initializing tokenizer...")
         self.tokenizer = self.init_tokenizer()
         self.labels = set()
+        self.span_mode = span_mode
+        self.merge_multiword_tokens = merge_multiword_tokens
 
         # Initialize semantic role datasets from input .conllup files
         # NB: Label set is built during this step, thus should not tokenize until after
@@ -276,7 +322,11 @@ class SemanticRoleLabeler:
         return tokenizer
     
     def init_input_data(self, data_filepath: str) -> SemanticRoleDataset:
-        dataset = SemanticRoleDataset(data_filepath)
+        dataset = SemanticRoleDataset(
+            data_filepath=data_filepath,
+            span_mode=self.span_mode,
+            merge_multiword_tokens=self.merge_multiword_tokens,
+        )
         self.labels.update(dataset.labels)
         return dataset
 
@@ -506,6 +556,9 @@ def main(config_path: str = None, output_dir: str = None):
     logger.info(f"Validation data: {validation_datafile}")
     logger.info(f"Test data: {test_datafile}")
     label_all_subwords = bool(config.get("label_all_subwords", False))
+    span_mode = config.get("span_mode", DEFAULT_SPAN_MODE)
+    merge_multiword_tokens = bool(config.get("merge_multiword_tokens", False))
+    logger.info(f"Argument spans: {span_mode}; multiword tokens: {'merged' if merge_multiword_tokens else 'split'}")
     training_parameters = config.get("train", {})
     if training_parameters:
         logger.info(f"Loaded training parameters: {json.dumps(training_parameters, indent=4)}")
@@ -518,7 +571,24 @@ def main(config_path: str = None, output_dir: str = None):
         base_model=base_model_name,
         model_outdir=model_outdir,
         label_all_subwords=label_all_subwords,
+        span_mode=span_mode,
+        merge_multiword_tokens=merge_multiword_tokens,
     )
+
+    # Save copy of effective training config with the model
+    save_config({
+        **config,
+        "base_model": base_model_name,
+        "data": {
+            "train": train_datafile,
+            "validation": validation_datafile,
+            "test": test_datafile
+        },
+        "label_all_subwords": label_all_subwords,
+        "span_mode": span_mode,
+        "merge_multiword_tokens": merge_multiword_tokens,
+        "model_outdir": model_outdir,
+    }, os.path.join(srl_model.outdir, TRAIN_CONFIG_FILENAME))
 
     # Train model
     srl_model.train(outdir=model_outdir, **training_parameters)

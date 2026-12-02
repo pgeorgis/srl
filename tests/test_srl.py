@@ -9,7 +9,8 @@ from srl import (BEGINNING_TAG, END_PREDICATE_TOKEN, NULL_SRL_TAG,
                  START_PREDICATE_TOKEN, SRLModel, get_predicate_indices,
                  mark_predicate, remove_bio_prefix)
 from srl.constants import (DEFAULT_BASE_MODEL, DEFAULT_OUTDIR_ROOT,
-                           DEFAULT_SPACY_MODEL, MODEL_DIR_ENV_VAR)
+                           DEFAULT_SPACY_MODEL, DEFAULT_SPAN_MODE,
+                           MODEL_DIR_ENV_VAR)
 from srl.predict import load_spacy_model
 from tests import GOLD_EXAMPLES, serialize_token
 
@@ -129,6 +130,8 @@ def test_training_output_dir_from_config_and_cli(tmp_path, monkeypatch):
     class FakeLabeler:
         def __init__(self, **kwargs):
             calls.append(kwargs)
+            self.outdir = tmp_path / f"run{len(calls)}"
+            self.outdir.mkdir()
 
         def train(self, **kwargs):
             calls[-1]["train_kwargs"] = kwargs
@@ -151,6 +154,20 @@ def test_training_output_dir_from_config_and_cli(tmp_path, monkeypatch):
     config.write_text("label_all_subwords: true\n")
     train.main(str(config))
     assert calls[-1]["label_all_subwords"] is True
+    # check defaults
+    assert calls[-1]["span_mode"] == DEFAULT_SPAN_MODE
+    assert calls[-1]["merge_multiword_tokens"] is False
+
+    config.write_text("span_mode: subtree\nmerge_multiword_tokens: true\ntrain:\n  num_train_epochs: 1\n")
+    train.main(str(config), output_dir="out/subtree-mwt")
+    assert calls[-1]["span_mode"] == "subtree"
+    assert calls[-1]["merge_multiword_tokens"] is True
+    # the effective config is saved with the model
+    saved = train.load_config(str(tmp_path / f"run{len(calls)}" / train.TRAIN_CONFIG_FILENAME))
+    assert saved["span_mode"] == "subtree" and saved["merge_multiword_tokens"] is True
+    assert saved["model_outdir"] == "out/subtree-mwt"
+    assert saved["train"] == {"num_train_epochs": 1}
+    assert saved["base_model"] == DEFAULT_BASE_MODEL
 
     config.write_text("base_model: xlm-roberta-base\n")  # config without output directory
     train.main(str(config))

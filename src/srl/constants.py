@@ -20,6 +20,57 @@ CORE_SR_LABELS = [
     f"{INSIDE_TAG}-{core_srl}" for core_srl in CORE_ARGS
 ]
 
+# Token spans
+ORIGINAL_SPAN_MODE = "original"  # gold argument spans left as annotated
+SUBTREE_SPAN_MODE = "subtree"  # each gold argument span extended to its whole syntactic phrase
+SPAN_MODES = (
+    ORIGINAL_SPAN_MODE,
+    SUBTREE_SPAN_MODE,
+)
+DEFAULT_SPAN_MODE = ORIGINAL_SPAN_MODE
+
+# Brackets and quotes kept at the edge of an extended span if their counterpart is inside it
+BRACKET_PAIRS = (("(", ")"), ("[", "]"), ("``", "''"), ("„", "“"))
+
+# Universal Dependencies (UD) relations of the training data used by more than one rule of the subtree span mode
+SUBJECT_RELATION = "nsubj"  # nominal subject
+AUXILIARY_RELATION = "aux"  # auxiliary or modal verb
+COPULA_RELATION = "cop"  # copula
+CONJUNCT_RELATION = "conj"  # conjunct, e.g. <Katze> in <Hund und Katze>
+PARATAXIS_RELATION = "parataxis"  # clause placed side by side with another, without a conjunction
+PUNCTUATION_RELATION = "punct"  # punctuation
+# Relations that join a conjunct, or a clause placed side by side with another
+CONJUNCT_RELATIONS = {CONJUNCT_RELATION, PARATAXIS_RELATION}
+
+# Dependents of a clause's lexical head that belong to the clause rather than to the head's phrase (UD base relations)
+CLAUSE_LEVEL_RELATIONS = {
+    SUBJECT_RELATION,
+    "csubj",  # clausal subject
+    "expl",  # expletive, e.g. <es> in <es gibt>
+    "obj",  # direct object
+    "iobj",  # indirect object
+    "obl",  # oblique nominal (adjunct or prepositional argument), e.g. <in Bonn>
+    AUXILIARY_RELATION,
+    COPULA_RELATION,
+    "mark",  # subordinating conjunction, e.g. <dass>, <weil>
+    CONJUNCT_RELATION,
+    "cc",  # coordinating conjunction, e.g. <und>, <aber>
+    PARATAXIS_RELATION,
+    "ccomp",  # clausal complement, e.g. a <dass> clause as object
+    "xcomp",  # clausal complement without a subject of its own, e.g. a <zu> infinitive
+    "advcl",  # adverbial clause, e.g. a <weil> clause
+    PUNCTUATION_RELATION,
+    "discourse",  # discourse element, e.g. an interjection
+    "vocative",  # vocative addressee
+    "dislocated",  # dislocated element, e.g. a fronted topic taken up by a pronoun
+}
+# Subtypes that are clause-level although their base relation isn't
+CLAUSE_LEVEL_SUBTYPES = {
+    "compound:prt",  # separable verb particle, e.g. <an> in <kommt ... an>
+}
+# Relations of a clause's own subject, copula or auxiliary, which make a conjunct a clause of its own
+CLAUSE_MARKER_RELATIONS = {SUBJECT_RELATION, COPULA_RELATION, AUXILIARY_RELATION}
+
 # Universal POS tags of verbs, and STTS tags of participles, used to identify predicates
 AUXILIARY_TAG = "AUX"  # auxiliary and modal verbs
 VERB_TAGS = {

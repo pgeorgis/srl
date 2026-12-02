@@ -121,6 +121,28 @@ GOLD_EXAMPLES = {
             {"span": [2, 2], "text": "Maria", "label": "A1"},
         ]},
     ),
+    "das_ist_seit_20_stunden_passiert": GoldExample(
+        # UP German-GSD test sentence with its original (partial) gold span of the AM-TMP <seit nunmehr 20 Stunden>
+        text="Das ist seit nunmehr 20 Stunden noch nicht passiert.",
+        tokens=[
+            serialize_token("Das", "PRON", "PDS", 1, dep="sb"),
+            serialize_token("ist", "AUX", "VAFIN", dep="ROOT"),
+            serialize_token("seit", "ADP", "APPR", 8, dep="mo"),
+            serialize_token("nunmehr", "ADV", "ADV", 4, dep="mo"),
+            serialize_token("20", "NUM", "CARD", 5, dep="nk"),
+            serialize_token("Stunden", "NOUN", "NN", 2, dep="nk"),
+            serialize_token("noch", "ADV", "ADV", 8, dep="mo"),
+            serialize_token("nicht", "PART", "PTKNEG", 8, dep="ng"),
+            serialize_token("passiert", "VERB", "VVPP", 1, dep="oc"),
+            serialize_token(".", "PUNCT", "$.", 1, dep="punct"),
+        ],
+        srl={8: ["B-A1", "O", "O", "O", "O", "B-AM-TMP", "O", "B-AM-NEG", "B-V", "O"]},
+        args={8: [
+            {"span": [0, 0], "text": "Das", "label": "A1"},
+            {"span": [5, 5], "text": "Stunden", "label": "AM-TMP"},
+            {"span": [7, 7], "text": "nicht", "label": "AM-NEG"},
+        ]},
+    ),
     "er_muss_buch_haben": GoldExample(
         # modal with an auxiliary infinitive (VAINF): only the infinitive <haben> is a predicate, not <muss>
         text="Er muss das Buch haben",
