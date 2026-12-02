@@ -16,7 +16,7 @@ uv sync --no-default-groups              # inference only
 ```
 
 ### Trained model
-**No trained model is included in this repository** (the weights are too large). Obtain a trained model directory (containing `config.json`, `model.safetensors`, `tokenizer.json`, ...) and either pass its path (or a Hugging Face Hub model ID) to `SRLModel.from_pretrained(model_path)`, or set the environment variable `SRL_MODEL_DIR` to its location, e.g.:
+**No trained model is included in this repository**. Create a trained model directory (containing `config.json`, `model.safetensors`, `tokenizer.json`, ...) and either pass its path (or a Hugging Face Hub model ID) to `SRLModel.from_pretrained(model_path)`, or set the environment variable `SRL_MODEL_DIR` to its location, e.g.:
 ```bash
 export SRL_MODEL_DIR=/path/to/your/pretrained/model
 ```
@@ -94,9 +94,13 @@ This yields one training instance per predicate with a token sequence and a BIO 
 - Tokenization uses `is_split_into_words=True`. Each batch is padded to its longest example. Examples are only truncated at the tokenizer's maximum input length.
 - Only the first sub-word token of each word is labeled and considered for evaluating model loss. Any subsequent sub-word tokens of a word, the predicate markers, the tokenizer's special tokens, and padding are labeled as `-100` and are ignored by the loss.
 - Validation is performed after each epoch with `seqeval` metrics; with the example config, the checkpoint with the best validation F1 is kept.
+- `span_mode` (config): `original` uses the gold argument spans as annotated; `subtree` extends each span to its whole syntactic phrase (e.g. *Position* → *in gebückter Position*), as the gold spans of the data are often partial.
+- `merge_multiword_tokens` (config): merges contractions split in the data (*zu* + *dem*) back into their contracted surface form (*zum*), as spaCy tokenizes them at inference.
+- The default config uses both (`span_mode: subtree`, `merge_multiword_tokens: true`). The effective config is saved as `train_config.yml` in the output directory.
 
 ### Evaluation
-- Metrics: accuracy, precision, recall, F1: each argument span is scored by the label of its first sub-word token. The predicate itself (`B-V`) is not counted as an argument, since it is marked in the input.
+- Exact-span metrics: accuracy, precision, recall, F1: each argument span is scored by the label of its first sub-word token. The predicate itself (`B-V`) is not counted as an argument, since it is marked in the input.
+- Head-based metrics (`srl.evaluate`): a gold argument counts as found if the predicted span containing its head word has the gold role. Unlike exact spans, they don't depend on the span convention of the gold data, so they can compare models trained with different `span_mode`s.
 - Test metrics are saved to `test_metrics.json` within the model output directory.
 - A trained model can also be evaluated on its own, with metrics per role:
   ```bash
@@ -105,16 +109,18 @@ This yields one training instance per predicate with a token sequence and a BIO 
 
 Three base models were fine-tuned and tested on the German SRL datasets (test set; the metrics and configs of each are saved under [`results/`](./results/)):
 - [`xlm-roberta-base`](https://huggingface.co/FacebookAI/xlm-roberta-base): multilingual model (100 languages) pre-trained on 2.5TB of filtered CommonCrawl data.
-- [`dbmdz/bert-base-german-cased`](https://huggingface.co/dbmdz/bert-base-german-cased): monolingual German model pre-trained on 16GB of German text from web crawl.
+- [`bert-base-german-cased`](https://huggingface.co/google-bert/bert-base-german-cased): monolingual German BERT model (by deepset) pre-trained on a German Wikipedia dump (6GB of raw txt files), the OpenLegalData dump (2.4 GB) and news articles (3.6 GB).
 - [`liaad/srl-en_xlmr-base`](https://huggingface.co/liaad/srl-en_xlmr-base): `xlm-roberta-base` model fine-tuned on the English CoNLL formatted OntoNotes v5.0 semantic role labeling data.
 
-| Model                     | Accuracy | Precision | Recall  | F1 Score |
-|--------------------------|----------|-----------|---------|----------|
-| xlm-roberta-base         | 0.8651   | 0.6022    | 0.6837  | 0.6404   |
-| dbmdz/bert-base-german-cased   | 0.8691   | 0.6040    | 0.6723  | 0.6363   |
-| liaad/srl-en_xlmr-base   | **0.8705** | **0.6192** | **0.6903** | **0.6528** |
+Trained with the default config (`span_mode: subtree`, `merge_multiword_tokens: true`; test data read the same way):
 
-`liaad/srl-en_xlmr-base` performs best in accuracy, precision, recall, and F1, and is the default base model.
+| Model                   | Accuracy   | Exact-span P | Exact-span R | Exact-span F1 | Head-based P | Head-based R | Head-based F1 |
+|-------------------------|------------|--------------|--------------|---------------|--------------|--------------|---------------|
+| xlm-roberta-base        | 0.8362     | 0.6658       | 0.7678       | 0.7132        | 0.7406       | 0.8465       | 0.7900        |
+| bert-base-german-cased  | 0.8427     | 0.6690       | 0.7666       | 0.7145        | 0.7430       | 0.8437       | 0.7901        |
+| liaad/srl-en_xlmr-base  | **0.8534** | **0.7001**   | **0.7855**   | **0.7404**    | **0.7704**   | **0.8567**   | **0.8112**    |
+
+`liaad/srl-en_xlmr-base` performs best in all test metrics and is the default base model.
 
 ### Outputs
 - `train.log`: full training and evaluation logs

@@ -1,11 +1,11 @@
 {
-    "test_loss": 0.43677303194999695,
-    "test_accuracy": 0.8690827869443043,
-    "test_precision": 0.6040156162855549,
-    "test_recall": 0.6722532588454376,
-    "test_f1": 0.6363102232667449,
-    "test_runtime": 3.2159,
-    "test_samples_per_second": 420.723,
-    "test_steps_per_second": 52.862,
+    "test_loss": 0.5774505138397217,
+    "test_accuracy": 0.842667447049786,
+    "test_precision": 0.6690140845070423,
+    "test_recall": 0.7666045934202359,
+    "test_f1": 0.7144923343939832,
+    "test_runtime": 3.1337,
+    "test_samples_per_second": 431.756,
+    "test_steps_per_second": 54.249,
     "epoch": 3.0
 }

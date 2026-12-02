@@ -13,6 +13,15 @@ data:
 # or only the first sub-word token of each word (false, default)
 label_all_subwords: false
 
+# Gold argument spans:
+# `original`: exactly as annotated
+# `subtree`: extended to the whole syntactic phrase of each argument
+span_mode: subtree
+
+# Merge the words of multiword tokens into their surface form, as spaCy tokenizes them (e.g. "zu dem" -> "zum")
+# (default: false)
+merge_multiword_tokens: true
+
 # Training parameters
 train:
     num_train_epochs: 3
