@@ -19,6 +19,7 @@ from .constants import (BEGINNING_TAG, DEFAULT_BASE_MODEL, DEFAULT_SPAN_MODE,
                         DEFAULT_VALIDATION_DATA, END_PREDICATE_TOKEN,
                         INSIDE_TAG, NULL_SRL_TAG, SPAN_MODES,
                         START_PREDICATE_TOKEN, SUBTREE_SPAN_MODE)
+from .decode import viterbi_decode
 from .metrics import srl_metrics
 from .paths import default_model_outdir
 from .spans import merge_multiword_tokens as merge_tokens
@@ -448,20 +449,13 @@ class SemanticRoleLabeler:
 
     def compute_metrics(self, eval_pred) -> dict[str, float]:
         predictions, labels = eval_pred
-        preds = predictions.argmax(axis=-1)
 
         true_labels = []
         true_preds = []
-        for pred_seq, label_seq in zip(preds, labels):
-            seq_labels = []
-            seq_preds = []
-            for pred_id, label_id in zip(pred_seq, label_seq):
-                if label_id == -100:
-                    continue
-                seq_labels.append(self.id2label[label_id])
-                seq_preds.append(self.id2label[pred_id])
-            true_labels.append(seq_labels)
-            true_preds.append(seq_preds)
+        for logits, label_ids in zip(predictions, labels):
+            labeled = label_ids != -100
+            true_labels.append([self.id2label[label_id] for label_id in label_ids[labeled]])
+            true_preds.append(viterbi_decode(logits[labeled], self.id2label))
 
         return srl_metrics(true_labels, true_preds)
 

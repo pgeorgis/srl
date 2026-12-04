@@ -9,6 +9,7 @@ from transformers import (AutoModelForTokenClassification, AutoTokenizer,
 from .constants import (AUXILIARY_TAG, DEFAULT_SPACY_MODEL,
                         END_PREDICATE_TOKEN, NONFINITE_VERB_TAGS, NULL_SRL_TAG,
                         START_PREDICATE_TOKEN, VERB_TAGS)
+from .decode import viterbi_decode
 from .paths import find_model
 
 logger = logging.getLogger(__name__)
@@ -31,15 +32,18 @@ class SRLModel:
         """Run SRL for one predicate.
 
         Returns a list of (token, label) pairs with exactly one entry for each input token, in order.
+        The labels are the highest-scoring valid BIO sequence.
         Tokens that have no sub-word tokens in the model's input (blank tokens such as line breaks,
         or text beyond the maximum input length) cannot be labeled by the model and get the outside label.
         """
         model = self.model
         tokenizer = self.tokenizer
         model.eval()  # switch model to evaluation mode
-        marked_tokens = mark_predicate(tokens, pred_index)
+        model_tokens = mark_predicate(tokens, pred_index)
+        # The words at these positions of the marked tokens are the predicate markers, not input tokens
+        marker_positions = {pred_index, pred_index + 2}
         encoding = tokenizer(
-            marked_tokens,
+            model_tokens,
             is_split_into_words=True,
             return_tensors="pt",
             truncation=True,
@@ -49,21 +53,17 @@ class SRLModel:
         with torch.no_grad():
             outputs = model(**encoding)
 
-        preds = torch.argmax(outputs.logits, dim=-1)[0]
-        word_ids = encoding.word_ids()
-
-        # Label of each word, taken from its first sub-word token
-        labels = {}
+        # Each word is labeled by the scores of its first sub-word token
+        first_subwords = {}
         for i, word_id in enumerate(word_ids):
-            if word_id is None or word_id in labels:
-                continue
-            labels[word_id] = model.config.id2label[preds[i].item()]
+            if word_id is not None and word_id not in marker_positions:
+                first_subwords.setdefault(word_id, i)
+        logits = outputs.logits[0, list(first_subwords.values())].float().cpu().numpy()
+        labels = dict(zip(first_subwords, viterbi_decode(logits, model.config.id2label)))
 
-        # The words at these positions of the marked tokens are the predicate markers, not input tokens
-        marker_positions = {pred_index, pred_index + 2}
         return [
             (token, labels.get(word_id, NULL_SRL_TAG))
-            for word_id, token in enumerate(marked_tokens)
+            for word_id, token in enumerate(model_tokens)
             if word_id not in marker_positions
         ]
 

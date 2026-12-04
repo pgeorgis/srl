@@ -84,6 +84,7 @@ This yields one training instance per predicate with a token sequence and a BIO 
 - Default base model: [`liaad/srl-en_xlmr-base`](https://huggingface.co/liaad/srl-en_xlmr-base)
 - Task head: token classification with one label per token
 - Special tokens are added to the tokenizer and embedding matrix is resized
+- Viterbi decoding ([`decode.py`](./src/srl/decode.py)): the predicted labels are the highest-scoring valid BIO sequence, i.e. `I-A0` only follows `B-A0` or `I-A0`
 
 ### Training
 - Training is performed with the [`train.py`](./src/srl/train.py) module together with an input config .yml file (e.g. [`srl_config.yml`](./configs/srl_config.yml)). Run from the repository root:
@@ -116,9 +117,9 @@ Trained with the default config (`span_mode: subtree`, `merge_multiword_tokens: 
 
 | Model                   | Accuracy   | Exact-span P | Exact-span R | Exact-span F1 | Head-based P | Head-based R | Head-based F1 |
 |-------------------------|------------|--------------|--------------|---------------|--------------|--------------|---------------|
-| xlm-roberta-base        | 0.8362     | 0.6658       | 0.7678       | 0.7132        | 0.7406       | 0.8465       | 0.7900        |
-| bert-base-german-cased  | 0.8427     | 0.6690       | 0.7666       | 0.7145        | 0.7430       | 0.8437       | 0.7901        |
-| liaad/srl-en_xlmr-base  | **0.8534** | **0.7001**   | **0.7855**   | **0.7404**    | **0.7704**   | **0.8567**   | **0.8112**    |
+| xlm-roberta-base        | 0.8373     | 0.7040       | 0.7744       | 0.7375        | 0.7737       | 0.8434       | 0.8071        |
+| bert-base-german-cased  | 0.8430     | 0.7098       | 0.7706       | 0.7390        | 0.7793       | 0.8385       | 0.8078        |
+| liaad/srl-en_xlmr-base  | **0.8539** | **0.7230**   | **0.7899**   | **0.7550**    | **0.7875**   | **0.8527**   | **0.8188**    |
 
 `liaad/srl-en_xlmr-base` performs best in all test metrics and is the default base model.
 
@@ -225,6 +226,7 @@ combined = combine_postproc_srls(srls)  # {token index: [{"pred_idx", "predicate
     * [`predict.py`](./src/srl/predict.py): `SRLModel` and command-line interface.
     * [`postprocess.py`](./src/srl/postprocess.py): `postproc_srl` and `combine_postproc_srls` (BIO labels to argument spans).
     * [`train.py`](./src/srl/train.py): fine-tuning on `.conllup` data.
+    * [`decode.py`](./src/srl/decode.py): Viterbi decoding of label scores into valid BIO sequences.
     * [`evaluate.py`](./src/srl/evaluate.py), [`metrics.py`](./src/srl/metrics.py): evaluation of a pre-trained model.
     * [`paths.py`](./src/srl/paths.py), [`constants.py`](./src/srl/constants.py): locating the trained model, special tokens, BIO tags, and defaults.
 * [`configs/srl_config.yml`](./configs/srl_config.yml): example training configuration.
