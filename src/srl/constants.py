@@ -4,6 +4,17 @@
 START_PREDICATE_TOKEN = "[PRED]"
 END_PREDICATE_TOKEN = "[/PRED]"
 
+# Methods of marking the predicate in the model's input
+MARKER_PREDICATE_MARKING = "markers"    # special tokens around the predicate
+SEGMENT_PREDICATE_MARKING = "segment"   # segment (token type) ID 1 for the predicate, 0 for all other tokens
+PREDICATE_MARKINGS = (
+    MARKER_PREDICATE_MARKING,
+    SEGMENT_PREDICATE_MARKING,
+)
+DEFAULT_PREDICATE_MARKING = MARKER_PREDICATE_MARKING
+# Entry of a trained model's config.json with its predicate marking (models without it use the special tokens)
+PREDICATE_MARKING_CONFIG_KEY = "srl_predicate_marking"
+
 # BIO tagging scheme for argument spans, e.g. B-A0, I-A0, B-AM-TMP
 BEGINNING_TAG = "B"
 INSIDE_TAG = "I"

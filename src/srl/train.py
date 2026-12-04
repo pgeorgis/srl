@@ -14,14 +14,18 @@ from transformers import (AutoModelForTokenClassification, AutoTokenizer,
                           TrainingArguments)
 from transformers.utils import logging as hf_logging
 
-from .constants import (BEGINNING_TAG, DEFAULT_BASE_MODEL, DEFAULT_SPAN_MODE,
+from .constants import (BEGINNING_TAG, DEFAULT_BASE_MODEL,
+                        DEFAULT_PREDICATE_MARKING, DEFAULT_SPAN_MODE,
                         DEFAULT_TEST_DATA, DEFAULT_TRAIN_DATA,
                         DEFAULT_VALIDATION_DATA, END_PREDICATE_TOKEN,
-                        INSIDE_TAG, NULL_SRL_TAG, SPAN_MODES,
+                        INSIDE_TAG, MARKER_PREDICATE_MARKING, NULL_SRL_TAG,
+                        PREDICATE_MARKING_CONFIG_KEY, PREDICATE_MARKINGS,
+                        SEGMENT_PREDICATE_MARKING, SPAN_MODES,
                         START_PREDICATE_TOKEN, SUBTREE_SPAN_MODE)
 from .decode import viterbi_decode
 from .metrics import srl_metrics
 from .paths import default_model_outdir
+from .predict import predicate_segment_ids
 from .spans import merge_multiword_tokens as merge_tokens
 from .spans import subtree_spans
 
@@ -68,6 +72,19 @@ def parse_arg_heads(argheads: str) -> list[dict]:
         role, word_id = arghead.rsplit(":", 1)
         arguments.append({"role": role, "head": int(word_id) - 1})
     return arguments
+
+
+def unmark_example(example: dict) -> tuple[list[str], int, list[str]]:
+    """Remove the predicate markers from a training example.
+
+    Returns the tokens, the index of the predicate, and one gold label per token.
+    """
+    markers = {START_PREDICATE_TOKEN, END_PREDICATE_TOKEN}
+    pred_idx = example["tokens"].index(START_PREDICATE_TOKEN)
+    tokens, labels = zip(*[
+        (token, label) for token, label in zip(example["tokens"], example["labels"]) if token not in markers
+    ])
+    return list(tokens), pred_idx, list(labels)
 
 
 class SemanticRoleDataset:
@@ -227,7 +244,12 @@ class SemanticRoleLabeler:
                  label_all_subwords: bool = False,
                  span_mode: str = DEFAULT_SPAN_MODE,
                  merge_multiword_tokens: bool = False,
+                 predicate_marking: str = DEFAULT_PREDICATE_MARKING,
                  ):
+        if predicate_marking not in PREDICATE_MARKINGS:
+            raise ValueError(f"Unknown predicate_marking '{predicate_marking}'; expected one of {PREDICATE_MARKINGS}")
+        self.predicate_marking = predicate_marking
+
         # Set model output directory (default: <DEFAULT_OUTDIR_ROOT>/<base model>)
         if model_outdir is None:
             model_outdir = default_model_outdir(base_model)
@@ -318,8 +340,9 @@ class SemanticRoleLabeler:
 
     def init_tokenizer(self):
         tokenizer = AutoTokenizer.from_pretrained(self.base_model_name)
-        special_tokens = {"additional_special_tokens": [START_PREDICATE_TOKEN, END_PREDICATE_TOKEN]}
-        tokenizer.add_special_tokens(special_tokens)
+        if self.predicate_marking == MARKER_PREDICATE_MARKING:
+            special_tokens = {"additional_special_tokens": [START_PREDICATE_TOKEN, END_PREDICATE_TOKEN]}
+            tokenizer.add_special_tokens(special_tokens)
         return tokenizer
     
     def init_input_data(self, data_filepath: str) -> SemanticRoleDataset:
@@ -357,15 +380,24 @@ class SemanticRoleLabeler:
             other sub-word tokens and the predicate markers get -100, so that loss and metrics are per word.
             If True, every sub-word token gets the label of its word (including the predicate markers, labeled "O").
 
+        With the segment predicate marking, the predicate markers are removed, and the predicate is marked by its
+        segment (token type) IDs instead.
+
         The example is not padded: batches are padded to their longest example by the data collator
         (see `train`). Examples are only truncated at the tokenizer's maximum input length.
         """
+        use_segments = self.predicate_marking == SEGMENT_PREDICATE_MARKING
+        tokens, word_labels = example["tokens"], example["labels"]
+        if use_segments:
+            tokens, pred_idx, word_labels = unmark_example(example)
         encoding = self.tokenizer(
-            example["tokens"],
+            tokens,
             is_split_into_words=True,
             truncation=True,
         )
         word_ids = encoding.word_ids()
+        if use_segments:
+            encoding["token_type_ids"] = predicate_segment_ids(word_ids, pred_idx)
 
         markers = {START_PREDICATE_TOKEN, END_PREDICATE_TOKEN}
         labels = []
@@ -373,16 +405,16 @@ class SemanticRoleLabeler:
         for word_id in word_ids:
             if word_id is None:
                 labels.append(-100)
-            elif not label_all_subwords and (word_id == previous_word_id or example["tokens"][word_id] in markers):
+            elif not label_all_subwords and (word_id == previous_word_id or tokens[word_id] in markers):
                 labels.append(-100)
             else:
-                labels.append(self.label2id[example["labels"][word_id]])
+                labels.append(self.label2id[word_labels[word_id]])
             previous_word_id = word_id
 
         encoding["labels"] = labels
 
         # Truncated if the last non-blank word (blank words have no sub-word tokens) is not in the encoding
-        nonblank_word_ids = [i for i, token in enumerate(example["tokens"]) if token.strip()]
+        nonblank_word_ids = [i for i, token in enumerate(tokens) if token.strip()]
         encoded_word_ids = [word_id for word_id in word_ids if word_id is not None]
         encoding["truncated"] = bool(nonblank_word_ids) and (
             not encoded_word_ids or max(encoded_word_ids) < nonblank_word_ids[-1]
@@ -404,7 +436,20 @@ class SemanticRoleLabeler:
             label2id=self.label2id,
         )
         model.resize_token_embeddings(len(self.tokenizer))
+        setattr(model.config, PREDICATE_MARKING_CONFIG_KEY, self.predicate_marking)
+        if self.predicate_marking == SEGMENT_PREDICATE_MARKING:
+            self.ensure_two_segments(model)
         return model
+
+    @staticmethod
+    def ensure_two_segments(model) -> None:
+        """Add a second segment embedding to a model with only one, as a copy of the first."""
+        embeddings = model.base_model.embeddings
+        weight = embeddings.token_type_embeddings.weight.data
+        if len(weight) >= 2:
+            return
+        embeddings.token_type_embeddings = torch.nn.Embedding.from_pretrained(weight[[0, 0]].clone(), freeze=False)
+        model.config.type_vocab_size = 2
 
     def train(self, outdir: str = None, **kwargs):
         if outdir is None:
@@ -553,6 +598,8 @@ def main(config_path: str = None, output_dir: str = None):
     span_mode = config.get("span_mode", DEFAULT_SPAN_MODE)
     merge_multiword_tokens = bool(config.get("merge_multiword_tokens", False))
     logger.info(f"Argument spans: {span_mode}; multiword tokens: {'merged' if merge_multiword_tokens else 'split'}")
+    predicate_marking = config.get("predicate_marking", DEFAULT_PREDICATE_MARKING)
+    logger.info(f"Predicate marking: {predicate_marking}")
     training_parameters = config.get("train", {})
     if training_parameters:
         logger.info(f"Loaded training parameters: {json.dumps(training_parameters, indent=4)}")
@@ -567,6 +614,7 @@ def main(config_path: str = None, output_dir: str = None):
         label_all_subwords=label_all_subwords,
         span_mode=span_mode,
         merge_multiword_tokens=merge_multiword_tokens,
+        predicate_marking=predicate_marking,
     )
 
     # Save copy of effective training config with the model
@@ -581,6 +629,7 @@ def main(config_path: str = None, output_dir: str = None):
         "label_all_subwords": label_all_subwords,
         "span_mode": span_mode,
         "merge_multiword_tokens": merge_multiword_tokens,
+        "predicate_marking": predicate_marking,
         "model_outdir": model_outdir,
     }, os.path.join(srl_model.outdir, TRAIN_CONFIG_FILENAME))
 

@@ -66,15 +66,15 @@ python3 up2/merge_ud_up.py --input_ud=<ud_path_to_UD_German-GSD> --input_up=<up_
 The above command is to be run from within the cloned source repository after also cloning its dependencies and setting up the `up2` environment. See instructions in the source repository [`README`](https://github.com/UniversalPropositions/UP_German-GSD/blob/main/README.md) for details.
 
 ## Model Inputs
-Inputs are purely text tokens plus two special predicate markers:
-- `[PRED]` immediately before the predicate
-- `[/PRED]` immediately after the predicate
+Inputs are purely text tokens, with the predicate marked in one of two ways (`predicate_marking` in the training config; saved with the model):
+- `markers`: special tokens `[PRED]` and `[/PRED]` immediately before and after the predicate.
+- `segment`: segment embeddings (`token_type_ids`), 1 for the predicate and 0 for all other tokens, as in [Oliveira et al. (2021)](https://github.com/asofiaoliveira/srl_bert_pt), who trained the default base model this way.
 
 No explicit UD parse features (head/deprel/pos/feats) are used as model inputs. Any syntactic information is learned implicitly by the base model from context.
 
 ### Training Examples
 For each predicate in a sentence:
-- Mark the predicate with special tokens.
+- Mark the predicate (see above).
 - Build BIO labels from ARGSPANS (e.g., `A0`, `A1`, `AM-TMP`, etc.).
 - Label the predicate token as `B-V`.
 
@@ -83,7 +83,7 @@ This yields one training instance per predicate with a token sequence and a BIO 
 ## Model
 - Default base model: [`liaad/srl-en_xlmr-base`](https://huggingface.co/liaad/srl-en_xlmr-base)
 - Task head: token classification with one label per token
-- Special tokens are added to the tokenizer and embedding matrix is resized
+- With `predicate_marking: markers`, special tokens are added to the tokenizer and embedding matrix is resized
 - Viterbi decoding ([`decode.py`](./src/srl/decode.py)): the predicted labels are the highest-scoring valid BIO sequence, i.e. `I-A0` only follows `B-A0` or `I-A0`
 
 ### Training

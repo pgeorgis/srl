@@ -7,8 +7,11 @@ from transformers import (AutoModelForTokenClassification, AutoTokenizer,
                           PreTrainedModel, PreTrainedTokenizerBase)
 
 from .constants import (AUXILIARY_TAG, DEFAULT_SPACY_MODEL,
-                        END_PREDICATE_TOKEN, NONFINITE_VERB_TAGS, NULL_SRL_TAG,
-                        START_PREDICATE_TOKEN, VERB_TAGS)
+                        END_PREDICATE_TOKEN, MARKER_PREDICATE_MARKING,
+                        NONFINITE_VERB_TAGS, NULL_SRL_TAG,
+                        PREDICATE_MARKING_CONFIG_KEY,
+                        SEGMENT_PREDICATE_MARKING, START_PREDICATE_TOKEN,
+                        VERB_TAGS)
 from .decode import viterbi_decode
 from .paths import find_model
 
@@ -28,6 +31,11 @@ class SRLModel:
         """
         return load_pretrained_srl_model(find_model(model_path))
 
+    @property
+    def predicate_marking(self) -> str:
+        """How the model was trained to have its predicate marked."""
+        return getattr(self.model.config, PREDICATE_MARKING_CONFIG_KEY, MARKER_PREDICATE_MARKING)
+
     def predict_srl(self, tokens: list, pred_index: int) -> list:
         """Run SRL for one predicate.
 
@@ -39,9 +47,10 @@ class SRLModel:
         model = self.model
         tokenizer = self.tokenizer
         model.eval()  # switch model to evaluation mode
-        model_tokens = mark_predicate(tokens, pred_index)
+        use_segments = self.predicate_marking == SEGMENT_PREDICATE_MARKING
+        model_tokens = tokens if use_segments else mark_predicate(tokens, pred_index)
         # The words at these positions of the marked tokens are the predicate markers, not input tokens
-        marker_positions = {pred_index, pred_index + 2}
+        marker_positions = set() if use_segments else {pred_index, pred_index + 2}
         encoding = tokenizer(
             model_tokens,
             is_split_into_words=True,
@@ -49,6 +58,9 @@ class SRLModel:
             truncation=True,
             padding=True
         )
+        word_ids = encoding.word_ids()
+        if use_segments:
+            encoding["token_type_ids"] = torch.tensor([predicate_segment_ids(word_ids, pred_index)])
 
         with torch.no_grad():
             outputs = model(**encoding)
@@ -131,6 +143,14 @@ def mark_predicate(tokens, pred_index):
         else:
             marked.append(tok)
     return marked
+
+
+def predicate_segment_ids(word_ids: list, pred_index: int) -> list[int]:
+    """Segment (token type) ID of each sub-word token: 1 for all sub-word tokens of the predicate, otherwise 0.
+
+    word_ids: word index of each sub-word token (None for the tokenizer's special tokens).
+    """
+    return [int(word_id == pred_index) for word_id in word_ids]
 
 
 def pretty_print_srl(predicate, srl_prediction):

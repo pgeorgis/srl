@@ -11,11 +11,11 @@ import logging
 import os
 
 from .constants import (DEFAULT_SPAN_MODE, DEFAULT_TEST_DATA,
-                        END_PREDICATE_TOKEN, MODEL_DIR_ENV_VAR, SPAN_MODES,
-                        START_PREDICATE_TOKEN)
+                        MODEL_DIR_ENV_VAR, SPAN_MODES)
 from .metrics import head_metrics, srl_metrics
 from .predict import SRLModel
-from .train import TRAIN_CONFIG_FILENAME, SemanticRoleDataset, load_config
+from .train import (TRAIN_CONFIG_FILENAME, SemanticRoleDataset, load_config,
+                    unmark_example)
 
 logger = logging.getLogger(__name__)
 
@@ -33,19 +33,6 @@ def data_options(model_dir: str = None, span_mode: str = None, merge_multiword_t
         "merge_multiword_tokens": (merge_multiword_tokens if merge_multiword_tokens is not None
                                    else bool(config.get("merge_multiword_tokens", False))),
     }
-
-
-def unmark_example(example: dict) -> tuple[list[str], int, list[str]]:
-    """Remove the predicate markers from a training example.
-
-    Returns the tokens, the index of the predicate, and one gold label per token.
-    """
-    markers = {START_PREDICATE_TOKEN, END_PREDICATE_TOKEN}
-    pred_idx = example["tokens"].index(START_PREDICATE_TOKEN)
-    tokens, labels = zip(*[
-        (token, label) for token, label in zip(example["tokens"], example["labels"]) if token not in markers
-    ])
-    return list(tokens), pred_idx, list(labels)
 
 
 def evaluate(srl_model: SRLModel, examples: list[dict], per_role: bool = True) -> dict:
