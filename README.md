@@ -95,6 +95,7 @@ This yields one training instance per predicate with a token sequence and a BIO 
 - Tokenization uses `is_split_into_words=True`. Each batch is padded to its longest example. Examples are only truncated at the tokenizer's maximum input length.
 - Only the first sub-word token of each word is labeled and considered for evaluating model loss. Any subsequent sub-word tokens of a word, the predicate markers, the tokenizer's special tokens, and padding are labeled as `-100` and are ignored by the loss.
 - Validation is performed after each epoch with `seqeval` metrics; with the example config, the checkpoint with the best validation F1 is kept.
+- `early_stopping_patience` (config, optional): stops training once the validation F1 has not improved for this many epochs. Otherwise, all `num_train_epochs` are run.
 - `span_mode` (config): `original` uses the gold argument spans as annotated; `subtree` extends each span to its whole syntactic phrase (e.g. *Position* → *in gebückter Position*), as the gold spans of the data are often partial.
 - `merge_multiword_tokens` (config): merges contractions split in the data (*zu* + *dem*) back into their contracted surface form (*zum*), as spaCy tokenizes them at inference.
 - The default config uses both (`span_mode: subtree`, `merge_multiword_tokens: true`). The effective config is saved as `train_config.yml` in the output directory.

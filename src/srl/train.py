@@ -7,11 +7,12 @@ import sys
 import warnings
 
 import matplotlib.pyplot as plt
+import torch
 import yaml
 from datasets import Dataset
 from transformers import (AutoModelForTokenClassification, AutoTokenizer,
-                          DataCollatorForTokenClassification, Trainer,
-                          TrainingArguments)
+                          DataCollatorForTokenClassification,
+                          EarlyStoppingCallback, Trainer, TrainingArguments)
 from transformers.utils import logging as hf_logging
 
 from .constants import (BEGINNING_TAG, DEFAULT_BASE_MODEL,
@@ -245,10 +246,12 @@ class SemanticRoleLabeler:
                  span_mode: str = DEFAULT_SPAN_MODE,
                  merge_multiword_tokens: bool = False,
                  predicate_marking: str = DEFAULT_PREDICATE_MARKING,
+                 early_stopping_patience: int = None,
                  ):
         if predicate_marking not in PREDICATE_MARKINGS:
             raise ValueError(f"Unknown predicate_marking '{predicate_marking}'; expected one of {PREDICATE_MARKINGS}")
         self.predicate_marking = predicate_marking
+        self.early_stopping_patience = early_stopping_patience
 
         # Set model output directory (default: <DEFAULT_OUTDIR_ROOT>/<base model>)
         if model_outdir is None:
@@ -482,6 +485,9 @@ class SemanticRoleLabeler:
             output_dir=outdir,
             **kwargs
         )
+        callbacks = []
+        if self.early_stopping_patience is not None:
+            callbacks.append(EarlyStoppingCallback(early_stopping_patience=self.early_stopping_patience))
         return Trainer(
             model=self.model,
             args=training_args,
@@ -490,6 +496,7 @@ class SemanticRoleLabeler:
             # Pad each batch to its longest example
             data_collator=DataCollatorForTokenClassification(tokenizer=self.tokenizer),
             compute_metrics=self.compute_metrics,
+            callbacks=callbacks,
         )
 
     def compute_metrics(self, eval_pred) -> dict[str, float]:
@@ -600,6 +607,8 @@ def main(config_path: str = None, output_dir: str = None):
     logger.info(f"Argument spans: {span_mode}; multiword tokens: {'merged' if merge_multiword_tokens else 'split'}")
     predicate_marking = config.get("predicate_marking", DEFAULT_PREDICATE_MARKING)
     logger.info(f"Predicate marking: {predicate_marking}")
+    early_stopping_patience = config.get("early_stopping_patience")
+    logger.info(f"Early stopping patience: {early_stopping_patience}")
     training_parameters = config.get("train", {})
     if training_parameters:
         logger.info(f"Loaded training parameters: {json.dumps(training_parameters, indent=4)}")
@@ -615,6 +624,7 @@ def main(config_path: str = None, output_dir: str = None):
         span_mode=span_mode,
         merge_multiword_tokens=merge_multiword_tokens,
         predicate_marking=predicate_marking,
+        early_stopping_patience=early_stopping_patience,
     )
 
     # Save copy of effective training config with the model
@@ -630,6 +640,7 @@ def main(config_path: str = None, output_dir: str = None):
         "span_mode": span_mode,
         "merge_multiword_tokens": merge_multiword_tokens,
         "predicate_marking": predicate_marking,
+        "early_stopping_patience": early_stopping_patience,
         "model_outdir": model_outdir,
     }, os.path.join(srl_model.outdir, TRAIN_CONFIG_FILENAME))
 

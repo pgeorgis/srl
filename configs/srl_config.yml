@@ -29,7 +29,7 @@ train:
     save_strategy: epoch
     logging_steps: 50
     save_total_limit: 2
-    # Early stopping
+    # Keep the checkpoint with the best validation F1
     load_best_model_at_end: True
     metric_for_best_model: eval_f1
     greater_is_better: True
