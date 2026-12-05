@@ -22,6 +22,14 @@ span_mode: subtree
 # (default: false)
 merge_multiword_tokens: true
 
+# How the predicate is marked in the model's input:
+# `markers`: special tokens [PRED] and [/PRED] around the predicate (default)
+# `segment`: segment embeddings (1 for the predicate, 0 for all other tokens), as in Oliveira et al. (2021)
+predicate_marking: segment
+
+# Stop training once the validation F1 has not improved for this many epochs (default: no early stopping)
+early_stopping_patience: 1
+
 # Training parameters
 train:
     num_train_epochs: 3

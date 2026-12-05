@@ -98,7 +98,7 @@ This yields one training instance per predicate with a token sequence and a BIO 
 - `early_stopping_patience` (config, optional): stops training once the validation F1 has not improved for this many epochs. Otherwise, all `num_train_epochs` are run.
 - `span_mode` (config): `original` uses the gold argument spans as annotated; `subtree` extends each span to its whole syntactic phrase (e.g. *Position* → *in gebückter Position*), as the gold spans of the data are often partial.
 - `merge_multiword_tokens` (config): merges contractions split in the data (*zu* + *dem*) back into their contracted surface form (*zum*), as spaCy tokenizes them at inference.
-- The default config uses both (`span_mode: subtree`, `merge_multiword_tokens: true`). The effective config is saved as `train_config.yml` in the output directory.
+- The default config uses `span_mode: subtree`, `merge_multiword_tokens: true`, and `predicate_marking: segment`. The effective config is saved as `train_config.yml` in the output directory.
 
 ### Evaluation
 - Exact-span metrics: accuracy, precision, recall, F1: each argument span is scored by the label of its first sub-word token. The predicate itself (`B-V`) is not counted as an argument, since it is marked in the input.
@@ -114,15 +114,15 @@ Three base models were fine-tuned and tested on the German SRL datasets (test se
 - [`bert-base-german-cased`](https://huggingface.co/google-bert/bert-base-german-cased): monolingual German BERT model (by deepset) pre-trained on a German Wikipedia dump (6GB of raw txt files), the OpenLegalData dump (2.4 GB) and news articles (3.6 GB).
 - [`liaad/srl-en_xlmr-base`](https://huggingface.co/liaad/srl-en_xlmr-base): `xlm-roberta-base` model fine-tuned on the English CoNLL formatted OntoNotes v5.0 semantic role labeling data.
 
-Trained with the default config (`span_mode: subtree`, `merge_multiword_tokens: true`; test data read the same way):
+Trained with the default config (`span_mode: subtree`, `merge_multiword_tokens: true`, `predicate_marking: segment`; test data read the same way):
 
 | Model                   | Accuracy   | Exact-span P | Exact-span R | Exact-span F1 | Head-based P | Head-based R | Head-based F1 |
 |-------------------------|------------|--------------|--------------|---------------|--------------|--------------|---------------|
-| xlm-roberta-base        | 0.8373     | 0.7040       | 0.7744       | 0.7375        | 0.7737       | 0.8434       | 0.8071        |
-| bert-base-german-cased  | 0.8430     | 0.7098       | 0.7706       | 0.7390        | 0.7793       | 0.8385       | 0.8078        |
-| liaad/srl-en_xlmr-base  | **0.8539** | **0.7230**   | **0.7899**   | **0.7550**    | **0.7875**   | **0.8527**   | **0.8188**    |
+| xlm-roberta-base        | 0.8377     | 0.6969       | 0.7678       | 0.7307        | 0.7673       | 0.8379       | 0.8011        |
+| bert-base-german-cased  | 0.8446     | 0.7177       | 0.7638       | 0.7400        | **0.7909**   | 0.8342       | 0.8120        |
+| liaad/srl-en_xlmr-base  | **0.8493** | **0.7219**   | **0.7942**   | **0.7563**    | 0.7867       | **0.8579**   | **0.8208**    |
 
-`liaad/srl-en_xlmr-base` performs best in all test metrics and is the default base model.
+`liaad/srl-en_xlmr-base` performs best in most test metrics and is the default base model.
 
 ### Outputs
 - `train.log`: full training and evaluation logs

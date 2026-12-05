@@ -4,10 +4,6 @@
   "bos_token": "<s>",
   "cls_token": "<s>",
   "eos_token": "</s>",
-  "extra_special_tokens": [
-    "[PRED]",
-    "[/PRED]"
-  ],
   "is_local": false,
   "local_files_only": false,
   "mask_token": "<mask>",

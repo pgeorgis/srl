@@ -5,8 +5,8 @@
   "cls_token": "<s>",
   "eos_token": "</s>",
   "extra_special_tokens": [
-    "[PRED]",
-    "[/PRED]"
+    "<s>",
+    "</s>"
   ],
   "is_local": false,
   "local_files_only": false,

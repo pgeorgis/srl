@@ -2,10 +2,6 @@
   "backend": "tokenizers",
   "cls_token": "[CLS]",
   "do_lower_case": false,
-  "extra_special_tokens": [
-    "[PRED]",
-    "[/PRED]"
-  ],
   "is_local": false,
   "local_files_only": false,
   "mask_token": "[MASK]",
