@@ -1613,7 +1613,7 @@
 6	selbst	selbst	ADV	ADV	_	8	advmod	_	_	_
 7	andere	ander	ADJ	ADJA	Case=Acc|Gender=Masc|Number=Plur	8	amod	_	_	_
 8	Zahnärzte	Zahnarzt	NOUN	NN	Case=Acc|Gender=Masc|Number=Plur	9	nsubj	_	_	_
-9	bewundern	bewundern	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	4	acl	admire.01	A0:2|A1:8	A0:2-4|A1:8-8
+9	bewundern	bewundern	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	4	acl	admire.01	A1:2|R-A1:5|A0:8	A1:1-4|R-A1:5-5|A0:7-8
 10	.	.	PUNCT	$.	_	2	punct	_	_	_
 
 # sent_id = train-s91
@@ -2064,7 +2064,7 @@
 2	vergleichsweise	vergleichsweise	ADV	ADV	_	3	advmod	_	_	_
 3	großzügige	großzügig	ADJ	ADJA	Case=Nom|Gender=Neut|Number=Sing	4	amod	_	_	_
 4	Schwimmbad	Schwimmbad	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	5	obj	_	_	_
-5	fanden	finden	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	0	root	come.01	A0:4|AM-ADV:6|A1:8|A1:9	A0:4-4|AM-ADV:6-6|A1:8-8|A1:9-9
+5	fanden	finden	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	0	root	come.01	A1:4|AM-ADV:6|A0:8|A2:9	A1:4-4|AM-ADV:6-6|A0:8-8|A2:9-9
 6	insbesondere	insbesondere	ADV	ADV	_	5	advmod	_	_	_
 7	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Plur|PronType=Art	8	det	_	_	_
 8	Kinder	Kind	NOUN	NN	Case=Nom|Gender=Neut|Number=Plur	5	nsubj	_	_	_
@@ -8348,7 +8348,7 @@
 5	vielleicht	vielleicht	ADV	ADV	_	8	advmod	_	_	_
 6	noch	noch	ADV	ADV	_	8	advmod	_	_	_
 7	etwas	etwas	ADV	ADV	Definite=Ind|PronType=Ind	8	advmod	_	_	_
-8	verbessern	verbessern	VERB	VVINF	VerbForm=Inf	0	root	improve.01	A0:2|AM-MOD:3|A1:4|AM-ADV:5|AM-TMP:6|AM-EXT:7	A0:1-2|AM-MOD:3-3|A1:4-4|AM-ADV:5-5|AM-TMP:6-6|AM-EXT:7-7
+8	verbessern	verbessern	VERB	VVINF	VerbForm=Inf	0	root	improve.01	A1:2|AM-MOD:3|A0:4|AM-ADV:5|AM-TMP:6|AM-EXT:7	A1:1-2|AM-MOD:3-3|A0:4-4|AM-ADV:5-5|AM-TMP:6-6|AM-EXT:7-7
 9	.	.	PUNCT	$.	_	8	punct	_	_	_
 
 # sent_id = train-s548
@@ -10697,7 +10697,7 @@
 # sent_id = train-s712
 # text = Es grüßt Sie www.asiamarkt - ahrensburg.de
 1	Es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	2	expl	_	_	_
-2	grüßt	grüßen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	take.01	A1:1|A0:3|A1:4|A1:6	A1:1-1|A0:3-3|A1:4-4|A1:6-6
+2	grüßt	grüßen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	take.01	A1:3|A0:4	A1:3-3|A0:4-4
 3	Sie	Sie|sie	PRON	PPER	Case=Acc|Number=Plur|Person=3|PronType=Prs	2	obj	_	_	_
 4	www.asiamarkt	www.asiamarkt	PROPN	NN	Case=Acc|Gender=Masc|Number=Sing	2	nsubj	_	_	_
 5	-	-	PUNCT	$(	_	6	punct	_	_	_
@@ -18139,7 +18139,7 @@
 1	Die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	3	det	_	_	_
 2	gleiche	gleich	ADJ	ADJA	Case=Nom|Gender=Fem|Number=Sing	3	amod	_	_	_
 3	Meinung	Meinung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	4	obj	_	_	_
-4	vertreten	vertreten	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	0	root	represent.01	A0:3|AM-DIS:5|AM-DIS:6|A1:8	A0:3-3|AM-DIS:5-5|AM-DIS:6-6|A1:8-8
+4	vertreten	vertreten	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	0	root	represent.01	A1:3|AM-DIS:5|AM-DIS:6|A0:8	A1:3-3|AM-DIS:5-5|AM-DIS:6-6|A0:8-8
 5	übrigens	übrigens	ADV	ADV	_	6	advmod	_	_	_
 6	ebenfalls	ebenfalls	ADV	ADV	_	4	advmod	_	_	_
 7	zwei	zwei	NUM	CARD	NumType=Card	8	nummod	_	_	_
@@ -23272,7 +23272,7 @@
 # sent_id = train-s1481
 # text = Hier erwartet einen ein immer freundliches Serviceteam.
 1	Hier	hier	ADV	ADV	_	2	advmod	_	_	_
-2	erwartet	erwarten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	expect.01	AM-LOC:1|A0:3	AM-LOC:1-1|A0:3-3
+2	erwartet	erwarten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	expect.01	AM-LOC:1|A1:3|A0:7	AM-LOC:1-1|A1:3-3|A0:7-7
 3	einen	ein	PRON	PIS	Case=Acc|Definite=Ind|Number=Sing|PronType=Ind	2	obj	_	_	_
 4	ein	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Neut|Number=Sing|PronType=Art	7	det	_	_	_
 5	immer	immer	ADV	ADV	_	6	advmod	_	_	_
@@ -25387,7 +25387,7 @@
 8	,	,	PUNCT	$,	_	11	punct	_	_	_
 9	ihr	ihr	PRON	PPOSAT	Case=Nom|Gender=Masc|Number=Sing|Poss=Yes	10	det:poss	_	_	_
 10	Verdienst	Verdienst	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	11	nsubj	_	_	_
-11	sichert	sichern	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	4	conj	safeguard.01	A1:10|AM-ADV:12|A1:14	A1:10-10|AM-ADV:12-12|A1:14-14
+11	sichert	sichern	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	4	conj	safeguard.01	A0:10|AM-ADV:12|A1:14	A0:10-10|AM-ADV:12-12|A1:14-14
 12	gerade	gerade	ADV	ADV	_	11	advmod	_	_	_
 13	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	14	det	_	_	_
 14	Überleben	Überleben	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	11	obj	_	_	_
@@ -27091,7 +27091,7 @@
 9	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	11	det	_	_	_
 10	klassische	klassisch	ADJ	ADJA	Case=Acc|Gender=Fem|Number=Sing	11	amod	_	_	_
 11	Moderne	Moderne	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	12	obj	_	_	_
-12	mitbetreibt	mitbetreiben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	5	advcl	take.01	A1:8|A1:11	A1:8-8|A1:11-11
+12	mitbetreibt	mitbetreiben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	5	advcl	take.01	A0:8|A1:11	A0:8-8|A1:11-11
 13	.	.	PUNCT	$.	_	5	punct	_	_	_
 
 # sent_id = train-s1670
@@ -29827,7 +29827,7 @@
 6	,	,	PUNCT	$,	_	9	punct	_	_	_
 7	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	8	det	_	_	_
 8	Apparat	Apparat	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	9	nsubj	_	_	_
-9	geht	gehen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	4	conj	follow.02	A1:8|A1:11	A1:8-8|A1:11-11
+9	geht	gehen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	4	conj	follow.02	A0:8|A1:11	A0:8-8|A1:11-11
 10	seinen	sein	DET	PPOSAT	Case=Acc|Gender=Masc|Gender[psor]=Masc,Neut|Number=Sing|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	11	det:poss	_	_	_
 11	Weg	Weg	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	9	obj	_	_	_
 12	,	,	PUNCT	$,	_	15	punct	_	_	_
@@ -36451,7 +36451,7 @@
 18	eine	ein	PRON	PIS	Case=Nom|Definite=Ind|Gender=Fem|Number=Sing|PronType=Ind	21	nsubj	_	_	_
 19	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Plur|PronType=Art	20	det	_	_	_
 20	Seiten	Seite	NOUN	NN	Case=Gen|Gender=Fem|Number=Plur	18	nmod	_	_	_
-21	wünscht	wünschen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	13	advcl	wish.01	A0:17|A1:18	A0:17-17|A1:18-20
+21	wünscht	wünschen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	13	advcl	wish.01	A1:17|A0:18	A1:17-17|A0:18-20
 22	.	.	PUNCT	$.	_	3	punct	_	_	_
 
 # sent_id = train-s2127
@@ -41618,7 +41618,7 @@
 # text = Auf iTunes bekam das Album von den Nutzern durchschnittlich 4,5 von 5 Sternen.
 1	Auf	auf	ADP	APPR	_	2	case	_	_	_
 2	iTunes	iTunes	PROPN	NE	Foreign=Yes	3	obl	_	_	_
-3	bekam	bekommen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	get.01	AM-LOC:2|A1:5|A2:8|AM-ADV:9|A1:13	AM-LOC:1-2|A1:4-5|A2:8-8|AM-ADV:9-9|A1:12-13
+3	bekam	bekommen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	get.01	AM-LOC:2|A0:5|A2:8|AM-ADV:9|A1:13	AM-LOC:1-2|A0:4-5|A2:8-8|AM-ADV:9-9|A1:12-13
 4	das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	5	det	_	_	_
 5	Album	Album	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	3	nsubj	_	_	_
 6	von	von	ADP	APPR	_	8	case	_	_	_
@@ -46715,7 +46715,7 @@
 1	Ihre	Ihr|ihr	DET	PPOSAT	Case=Nom|Gender=Fem|Number=Sing|Person=3|Poss=Yes|PronType=Prs	3	det:poss	_	_	_
 2	eigentliche	eigentlich	ADJ	ADJA	Case=Nom|Gender=Fem|Number=Sing	3	amod	_	_	_
 3	Entdeckung	Entdeckung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	4	obj	_	_	_
-4	verdankt	verdanken	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	owe.01	A0:3|A1:5|A2:7	A0:1-3|A1:5-5|A2:6-22
+4	verdankt	verdanken	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	owe.01	A1:3|A0:5|A2:7	A1:1-3|A0:5-5|A2:6-22
 5	Herfurth	Herfurth	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	4	nsubj	_	_	_
 6	einer	ein	DET	ART	Case=Dat|Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	7	det	_	_	_
 7	Talentsucherin	Talentsucherin	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	4	iobj	_	_	_
@@ -51717,7 +51717,7 @@
 12	und	und	CCONJ	KON	_	14	cc	_	_	_
 13	anderen	ander	ADJ	ADJA	Case=Dat|Gender=Masc|Number=Plur	14	amod	_	_	_
 14	Staaten	Staat	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	10	conj	_	_	_
-15	organisierte	organisiert	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	organize.01	A1:16|A1:18	A1:16-16|A1:18-18
+15	organisierte	organisiert	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	organize.01	A0:16|A1:18	A0:16-16|A1:18-18
 16	Pielen	Pielen	PROPN	NE	Case=Acc|Gender=Masc|Number=Plur	15	nsubj	_	_	_
 17	landwirtschaftliche	landwirtschaftlich	ADJ	ADJA	Case=Acc|Gender=Fem|Number=Plur	18	amod	_	_	_
 18	Studienreisen	Studienreise	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	15	obj	_	_	_
@@ -58778,7 +58778,7 @@
 21	üblich	üblich	ADJ	ADJD	_	1	advcl	_	_	_
 22	ist	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	21	cop	_	_	_
 23	,	,	PUNCT	$,	_	21	punct	_	_	_
-24	erreicht	erreichen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	reach.01	A1:26	A1:25-30
+24	erreicht	erreichen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	reach.01	A1:1|A0:26	A1:1-1|A0:25-30
 25	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	26	det	_	_	_
 26	Gesamtkonferenz	Gesamtkonferenz	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	24	nsubj	_	_	_
 27	in	in	ADP	APPR	_	28	case	_	_	_
@@ -61199,7 +61199,7 @@
 2	Klassenbezeichnung	Klassenbezeichnung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	5	obj	_	_	_
 3	NG	NG	PROPN	NN	Case=Nom|Gender=Fem|Number=Sing	2	appos	_	_	_
 4	10	10	PROPN	CARD	NumType=Card	3	appos	_	_	_
-5	erhielten	erhalten	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	0	root	receive.01	A1:2|A1:6|AM-MNR:12|AM-ADV:14|AM-TMP:18	A1:2-3|A1:6-6|AM-MNR:8-12|AM-ADV:14-14|AM-TMP:17-21
+5	erhielten	erhalten	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	0	root	receive.01	A1:2|A0:6|AM-MNR:12|AM-ADV:14|AM-TMP:18	A1:2-3|A0:6-6|AM-MNR:8-12|AM-ADV:14-14|AM-TMP:17-21
 6	sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=3|PronType=Prs	5	nsubj	_	_	_
 7	,	,	PUNCT	$,	_	10	punct	_	_	_
 8	wie	wie	ADP	KOUS	_	10	case	_	_	_
@@ -68846,7 +68846,7 @@
 3	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	5	det	_	_	_
 4	coastal	coastal	ADJ	NE	Case=Gen|Gender=Fem|Number=Sing	5	amod	_	_	_
 5	prairie	prairie	NOUN	NE	Case=Gen|Gender=Fem|Number=Sing	2	nmod	_	_	_
-6	bildet	bilden	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	be.01	A0:2	A0:2-5
+6	bildet	bilden	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	be.01	A2:2|A1:10	A2:2-5|A1:10-10
 7	nährstoffreicher	nährstoffreich	ADJ	ADJA	Case=Nom|Gender=Masc|Number=Sing	10	amod	_	_	_
 8	,	,	PUNCT	$,	_	7	punct	_	_	_
 9	dunkler	dunkel	ADJ	ADJA	Case=Nom|Gender=Masc|Number=Sing	10	amod	_	_	_
@@ -69434,7 +69434,7 @@
 8	nicht	nicht	PART	PTKNEG	Polarity=Neg	9	advmod	_	_	_
 9	ausbreitet	ausbreiten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	2	acl	spread.02	AM-LOC:2|R-AM-LOC:4|A1:7|AM-NEG:8	AM-LOC:1-2|R-AM-LOC:4-4|A1:6-7|AM-NEG:8-8
 10	,	,	PUNCT	$,	_	9	punct	_	_	_
-11	füllt	füllen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	fill.01	A0:2|AM-MNR:13	A0:2-2|AM-MNR:13-13
+11	füllt	füllen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	fill.01	A1:2|A0:12|AM-MNR:13	A1:2-2|A0:12-12|AM-MNR:13-13
 12	man	man	PRON	PIS	Case=Nom|Definite=Ind|Number=Sing|PronType=Ind	11	nsubj	_	_	_
 13	dicht	dicht	ADJ	PTKVZ	_	11	advmod	_	_	_
 14	mit	mit	ADP	APPR	_	15	case	_	_	_
@@ -72235,7 +72235,7 @@
 # sent_id = train-s3648
 # text = So vertrat Muzzatti die Italiener bei den B - Weltmeisterschaften 2004 und 2005.
 1	So	so	ADV	ADV	_	2	advmod	_	_	_
-2	vertrat	vertreten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	represent.01	A0:3|A0:5|AM-LOC:10	A0:3-3|A0:5-5|AM-LOC:8-13
+2	vertrat	vertreten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	represent.01	A0:3|A1:5|AM-LOC:10	A0:3-3|A1:5-5|AM-LOC:8-13
 3	Muzzatti	Muzzatti	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	2	nsubj	_	_	_
 4	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Plur|PronType=Art	5	det	_	_	_
 5	Italiener	Italiener	NOUN	NN	Case=Acc|Gender=Masc|Number=Plur	2	obj	_	_	_
@@ -73486,7 +73486,7 @@
 7	University	University	PROPN	NE	Foreign=Yes	2	nmod	_	_	_
 8	of	of	PROPN	NE	Foreign=Yes	7	flat	_	_	_
 9	Florida	Florida	PROPN	NE	Foreign=Yes	7	flat	_	_	_
-10	schloss	schließen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	conclude.02	A0:2|A1:11|AM-TMP:12|A2:16	A0:1-9|A1:11-11|AM-TMP:12-12|A2:13-19
+10	schloss	schließen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	conclude.02	A1:2|A0:11|AM-TMP:12|A2:16	A1:1-9|A0:11-11|AM-TMP:12-12|A2:13-19
 11	sie	sie	PRON	PPER	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	10	nsubj	_	_	_
 12	1967	1967	NUM	CARD	NumType=Card	10	obl	_	_	_
 13	mit	mit	ADP	APPR	_	16	case	_	_	_
@@ -75193,39 +75193,6 @@
 25	sah	sehen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	5	acl	see.01	AM-LOC:5|R-AM-LOC:13|A0:14|AM-TMP:15|A1:18	AM-LOC:4-11|R-AM-LOC:13-13|A0:14-14|AM-TMP:15-15|A1:16-24
 26	.	.	PUNCT	$.	_	2	punct	_	_	_
 
-# sent_id = train-s3776
-# text = Nachdem der Nachbarbahnhof Brandenburger Tor Mitte 2009 fertiggestellt worden war, konnte die BVG den Drei - Stationen - Betrieb zwischen Hauptbahnhof und Brandenburger Tor am 8.
-1	Nachdem	nachdem	SCONJ	KOUS	_	8	mark	_	_	_
-2	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	3	det	_	_	_
-3	Nachbarbahnhof	Nachbarbahnhof	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	8	nsubj:pass	_	_	_
-4	Brandenburger	Brandenburger	PROPN	ADJA	_	5	amod	_	_	_
-5	Tor	Tor	PROPN	NN	Case=Nom|Gender=Masc|Number=Sing	3	appos	_	_	_
-6	Mitte	Mitte	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	7	nmod	_	_	_
-7	2009	2009	NUM	CARD	NumType=Card	8	obl	_	_	_
-8	fertiggestellt	fertigstellen	VERB	VVPP	VerbForm=Part	12	advcl	complete.01	A1:3	A1:2-5
-9	worden	werden	AUX	VAPP	VerbForm=Part|Voice=Pass	8	aux:pass	_	_	_
-10	war	sein	AUX	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	8	aux	be.01	_	_
-11	,	,	PUNCT	$,	_	8	punct	_	_	_
-12	konnte	können	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	manage.02	AM-TMP:8|A1:14|A1:20	AM-TMP:1-10|A1:13-14|A1:20-21
-13	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	14	det	_	_	_
-14	BVG	BVG	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	12	nsubj	_	_	_
-15	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	20	det	_	_	_
-16	Drei	Drei	NUM	NN	Case=Acc|Gender=Masc|Number=Sing|NumType=Card	18	nummod	_	_	_
-17	-	-	PUNCT	$(	_	16	punct	_	_	_
-18	Stationen	Station	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	20	compound	_	_	_
-19	-	-	PUNCT	$(	_	18	punct	_	_	_
-20	Betrieb	Betrieb	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	12	obj	_	_	_
-21	zwischen	zwischen	ADP	APPR	_	22	case	_	_	_
-22	Hauptbahnhof	Hauptbahnhof	PROPN	NN	Case=Dat|Gender=Masc|Number=Sing	20	nmod	_	_	_
-23	und	und	CCONJ	KON	_	25	cc	_	_	_
-24	Brandenburger	Brandenburger	PROPN	ADJA	_	25	amod	_	_	_
-25	Tor	Tor	PROPN	NN	Case=Dat|Gender=Neut|Number=Sing	22	conj	_	_	_
-26-27	am	_	_	_	_	_	_	_	_	_
-26	an	an	ADP	APPR	_	28	case	_	_	_
-27	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	12	det	_	_	_
-28	8	8	NUM	CARD	NumType=Card	12	obl	_	_	_
-29	.	.	PUNCT	$.	_	28	punct	_	_	_
-
 # sent_id = train-s3777
 # text = Insgesamt nahmen sieben Länder teil, Ecuador war zum ersten Mal dabei und gewann auch seine ersten Medaillen.
 1	Insgesamt	insgesamt	ADV	ADV	_	2	advmod	_	_	_
@@ -75436,7 +75403,7 @@
 7	Ergebnisse	Ergebnis	NOUN	NN	Case=Acc|Gender=Neut|Number=Plur	10	obj	_	_	_
 8	als	als	ADP	KOKOM	_	9	case	_	_	_
 9	LSA	LSA	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	7	nmod	_	_	_
-10	erzielen	erzielen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	0	root	produce.01	A0:7|A1:14	A0:7-7|A1:14-14
+10	erzielen	erzielen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	0	root	produce.01	A1:7|A0:14	A1:7-7|A0:14-14
 11	auf	auf	ADP	APPR	_	12	case	_	_	_
 12	Kovarianzanalysen	Kovarianzanalysen	NOUN	NN	Case=Dat|Gender=Neut|Number=Plur	13	nmod	_	_	_
 13	basierende	basierend	ADJ	ADJA	Case=Acc|Gender=Neut|Number=Plur	14	amod	_	_	_
@@ -78636,7 +78603,7 @@
 2	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	4	det	_	_	_
 3	südlichen	südlich	ADJ	ADJA	Case=Dat|Gender=Masc|Number=Sing	4	amod	_	_	_
 4	Arm	Arm	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	5	obl	_	_	_
-5	übernehmen	übernehmen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	0	root	take.01	AM-LOC:4|A0:6|A1:8	AM-LOC:3-4|A0:6-6|A1:8-8
+5	übernehmen	übernehmen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	0	root	take.01	AM-LOC:4|A1:6|A0:8	AM-LOC:3-4|A1:6-6|A0:8-8
 6	das	der	PRON	PDS	Case=Nom|Gender=Neut|Number=Sing|PronType=Dem	5	obj	_	_	_
 7	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Plur|PronType=Art	8	det	_	_	_
 8	Wände	Wand	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	5	nsubj	_	_	_
@@ -82019,7 +81986,7 @@
 14	wohnen	wohnen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	8	acl	live.01	A0:8|AM-LOC:13	A0:8-8|AM-LOC:13-13
 15	,	,	PUNCT	$,	_	8	punct	_	_	_
 16	nicht	nicht	PART	PTKNEG	Polarity=Neg	17	advmod	_	_	_
-17	sehen	sehen	VERB	VVFIN	VerbForm=Inf	3	ccomp	see.01	A1:6|A1:8|AM-NEG:16	A1:6-6|A1:8-8|AM-NEG:16-16
+17	sehen	sehen	VERB	VVFIN	VerbForm=Inf	3	ccomp	see.01	A1:6|A0:8|AM-NEG:16	A1:6-6|A0:8-8|AM-NEG:16-16
 18	.	.	PUNCT	$.	_	3	punct	_	_	_
 
 # sent_id = train-s4064
@@ -87027,7 +86994,7 @@
 3	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	5	det	_	_	_
 4	Französischen	französisch	PROPN	ADJA	Case=Gen|Gender=Masc|Number=Sing	5	amod	_	_	_
 5	Radsportverbandes	Radsportverband	PROPN	NN	Case=Gen|Gender=Masc|Number=Sing	2	iobj	_	_	_
-6	sprach	sprechen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	release.01	A1:2|A0:7|AM-DIS:8|AM-CAU:23	A1:2-5|A0:7-7|AM-DIS:8-8|AM-CAU:13-24
+6	sprach	sprechen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	release.01	A0:2|A1:7|AM-DIS:8|AM-CAU:23	A0:2-5|A1:7-7|AM-DIS:8-8|AM-CAU:13-24
 7	Casper	Casper	NOUN	NE	Case=Nom|Gender=Masc|Number=Sing	6	obj	_	_	_
 8	jedoch	jedoch	ADV	ADV	_	6	advmod	_	_	_
 9	frei	frei	ADV	PTKVZ	_	6	mark	_	_	_
@@ -87796,7 +87763,7 @@
 2	Jammers	Jammer	PROPN	NE	Case=Gen|Gender=Masc|Number=Sing	5	nsubj	_	_	_
 3	Minde	Minde	PROPN	NE	Case=Nom|Number=Sing	2	flat	_	_	_
 4	"	"	PUNCT	$(	_	2	punct	_	_	_
-5	erfuhr	erfahren	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	receive.01	A1:3|A0:7	A1:2-3|A0:6-7
+5	erfuhr	erfahren	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	receive.01	A0:2|A1:7	A0:2-2|A1:6-7
 6	zahlreiche	zahlreich	ADJ	ADJA	Case=Acc|Gender=Fem|Number=Plur	7	amod	_	_	_
 7	Bearbeitungen	Bearbeitung	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	5	obj	_	_	_
 8	in	in	ADP	APPR	_	10	case	_	_	_
@@ -91290,7 +91257,7 @@
 8	Lee	Lee	PROPN	NE	Case=Acc|Gender=Masc|Number=Sing	6	appos	_	_	_
 9	Savin	Savin	PROPN	NE	Case=Acc|Gender=Masc|Number=Sing	8	flat	_	_	_
 10	,	,	PUNCT	$,	_	8	punct	_	_	_
-11	geheiratet	heiraten	VERB	VVPP	VerbForm=Part	0	root	marry.01	AM-TMP:1|A1:3|A1:6	AM-TMP:1-1|A1:3-3|A1:6-9
+11	geheiratet	heiraten	VERB	VVPP	VerbForm=Part	0	root	marry.01	AM-TMP:1|A1:3|A2:6	AM-TMP:1-1|A1:3-3|A2:6-9
 12	.	.	PUNCT	$.	_	11	punct	_	_	_
 
 # sent_id = train-s4461
@@ -94197,7 +94164,7 @@
 7	Auftrag	Auftrag	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	10	obl	_	_	_
 8	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	9	det	_	_	_
 9	RSHA	RSHA	PROPN	NN	Case=Gen|Gender=Masc|Number=Sing	7	nmod	_	_	_
-10	errichten	errichten	VERB	VVINF	VerbForm=Inf	0	root	build.01	A1:2|AM-MOD:3|A1:4|AM-PRP:7	A1:1-2|AM-MOD:3-3|A1:4-4|AM-PRP:6-9
+10	errichten	errichten	VERB	VVINF	VerbForm=Inf	0	root	build.01	A0:2|AM-MOD:3|A1:4|AM-PRP:7	A0:1-2|AM-MOD:3-3|A1:4-4|AM-PRP:6-9
 11	.	.	PUNCT	$.	_	10	punct	_	_	_
 
 # sent_id = train-s4584
@@ -95278,7 +95245,7 @@
 # sent_id = train-s4689
 # text = Ihn verbindet eine enge Zusammenarbeit mit den Brüdern Coen.
 1	Ihn	er	PRON	PPER	Case=Acc|Gender=Masc|Number=Sing|Person=3|PronType=Prs	2	obj	_	_	_
-2	verbindet	verbinden	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	combine.01	A0:1|A1:5	A0:1-1|A1:4-6
+2	verbindet	verbinden	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	combine.01	A1:1|A0:5	A1:1-1|A0:4-6
 3	eine	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	5	det	_	_	_
 4	enge	eng	ADJ	ADJA	Case=Acc|Gender=Fem|Number=Sing	5	amod	_	_	_
 5	Zusammenarbeit	Zusammenarbeit	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	2	nsubj	_	_	_
@@ -95349,7 +95316,7 @@
 # sent_id = train-s4693
 # text = 1639 verkaufte es ein Freiherr von Stadl an den Grafen Hans Sigmund von Wagensberg, der es seiner Tochter Regina, die mit Maximilian von Breuner verheiratet, aber zu diesem Zeitpunkt bereits verwitwet war, weiter verschenkte.
 1	1639	1639	NUM	CARD	NumType=Card	2	obl	_	_	_
-2	verkaufte	verkaufen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	sell.01	AM-TMP:1|A1:5|A2:10	AM-TMP:1-1|A1:5-7|A2:8-16
+2	verkaufte	verkaufen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	sell.01	AM-TMP:1|A1:3|A0:5|A2:10	AM-TMP:1-1|A1:3-3|A0:5-7|A2:8-16
 3	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	2	obj	_	_	_
 4	ein	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Neut|Number=Sing|PronType=Art	5	det	_	_	_
 5	Freiherr	Freiherr	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	2	nsubj	_	_	_
@@ -95935,7 +95902,7 @@
 5	und	und	CCONJ	KON	_	7	cc	_	_	_
 6	das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	7	det	_	_	_
 7	Aufnahmeverfahren	Aufnahmeverfahren	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	2	conj	_	_	_
-8	regelt	regeln	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	regulate.01	A0:2|AM-TMP:9|A1:11	A0:1-7|AM-TMP:9-9|A1:10-11
+8	regelt	regeln	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	regulate.01	A1:2|AM-TMP:9|A0:11	A1:1-7|AM-TMP:9-9|A0:10-11
 9	meist	meist	ADV	ADV	_	8	advmod	_	_	_
 10	eine	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	11	det	_	_	_
 11	Satzung	Satzung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	8	nsubj	_	_	_
@@ -96962,7 +96929,7 @@
 4	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Plur|PronType=Art	6	det	_	_	_
 5	damaligen	damalig	ADJ	ADJA	Case=Gen|Gender=Fem|Number=Plur	6	amod	_	_	_
 6	Arbeiten	Arbeit|Arbeiten	NOUN	NN	Case=Gen|Gender=Fem|Number=Plur	3	nmod	_	_	_
-7	erreichen	erreichen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	0	root	reach.01	A0:3|AM-ADV:9|AM-NEG:11	A0:3-3|AM-ADV:9-9|AM-NEG:11-11
+7	erreichen	erreichen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	0	root	reach.01	A1:3|A0:8|AM-ADV:9|AM-NEG:11	A1:3-3|A0:8-8|AM-ADV:9-9|AM-NEG:11-11
 8	sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=3|PronType=Prs	7	nsubj	_	_	_
 9	wohl	wohl	ADV	ADV	_	7	advmod	_	_	_
 10	alle	alle	PRON	PIS	Case=Nom|Definite=Ind|Number=Plur|PronType=Ind	7	obl	_	_	_
@@ -98050,7 +98017,7 @@
 # text = Auch Schwebfliegen besuchen die Tomatenblüten und suchen mit ihrem Saugrüssel in den Blüten nach Nektar, eine Bestäubung durch diese Besuche ist jedoch unwahrscheinlich.
 1	Auch	auch	ADV	ADV	_	2	advmod	_	_	_
 2	Schwebfliegen	Schwebfliegen	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	3	nsubj	_	_	_
-3	besuchen	besuchen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	0	root	visit.01	AM-DIS:1|A1:2|A1:5	AM-DIS:1-1|A1:2-2|A1:5-5
+3	besuchen	besuchen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	0	root	visit.01	AM-DIS:1|A0:2|A1:5	AM-DIS:1-1|A0:2-2|A1:5-5
 4	die	der	DET	ART	Case=Nom|Number=Plur|PronType=Art	5	det	_	_	_
 5	Tomatenblüten	Tomatenblüten	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	3	obj	_	_	_
 6	und	und	CCONJ	KON	_	7	cc	_	_	_
@@ -98973,7 +98940,7 @@
 2	1972	1972	NUM	CARD	NumType=Card	5	obl	_	_	_
 3	bis	bis	ADP	APPR	_	4	case	_	_	_
 4	1977	1977	NUM	CARD	NumType=Card	2	nmod	_	_	_
-5	besuchte	besuchen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	visit.01	AM-TMP:2|A0:6|A0:8|A1:9|AM-LOC:11	AM-TMP:1-4|A0:6-6|A0:8-8|A1:9-9|AM-LOC:10-11
+5	besuchte	besuchen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	visit.01	AM-TMP:2|A0:6|A1:8|AM-LOC:11	AM-TMP:1-4|A0:6-6|A1:8-8|AM-LOC:10-11
 6	Scharl	Scharl	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	5	nsubj	_	_	_
 7	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	8	det	_	_	_
 8	Bundeshandelsakademie	Bundeshandelsakademie	PROPN	NN	Case=Acc|Gender=Fem|Number=Sing	5	obj	_	_	_
@@ -99172,7 +99139,7 @@
 2	Wahl	Wahl	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	5	obj	_	_	_
 3	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	4	det	_	_	_
 4	Albumtitels	Albumtitels	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	2	nmod	_	_	_
-5	begründet	begründen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	justify.01	A0:2|A1:6	A0:1-4|A1:6-7
+5	begründet	begründen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	justify.01	A1:2|A0:6	A1:1-4|A0:6-7
 6	Okereke	Okereke	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	5	nsubj	_	_	_
 7	mit	mit	ADP	APPR	_	9	case	_	_	_
 8	den	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Plur|PronType=Art	9	det	_	_	_
@@ -100455,7 +100422,7 @@
 2	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	3	det	_	_	_
 3	Herbst	Herbst	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	5	obl	_	_	_
 4	1845	1845	NUM	CARD	NumType=Card	3	nmod	_	_	_
-5	besteht	bestehen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	pass.07	AM-TMP:3|A1:6|A1:8|AM-LOC:11	AM-TMP:2-4|A1:6-6|A1:8-8|AM-LOC:9-13
+5	besteht	bestehen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	pass.07	AM-TMP:3|A0:6|A1:8|AM-LOC:11	AM-TMP:2-4|A0:6-6|A1:8-8|AM-LOC:9-13
 6	er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	5	nsubj	_	_	_
 7	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	8	det	_	_	_
 8	Abitur	Abitur	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	5	obj	_	_	_
@@ -101144,7 +101111,7 @@
 # text = Sein Hauptwerk veröfentlichte er über die antike Numismatik des Pontus, Bosporus und der Krim.
 1	Sein	sein	DET	PPOSAT	Case=Acc|Gender=Neut|Gender[psor]=Masc,Neut|Number=Sing|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	2	det:poss	_	_	_
 2	Hauptwerk	Hauptwerk	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	3	obj	_	_	_
-3	veröfentlichte	veröfentlichte	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	unveil.01	A1:4|A2:8	A1:4-4|A2:5-8
+3	veröfentlichte	veröfentlichte	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	unveil.01	A1:2|A0:4|A2:8	A1:2-2|A0:4-4|A2:5-8
 4	er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	3	nsubj	_	_	_
 5	über	über	ADP	APPR	_	8	case	_	_	_
 6	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	8	det	_	_	_
@@ -110895,7 +110862,7 @@
 # text = Dieselben Stellen belegt es in ISO 8859-1.
 1	Dieselben	dieselbe	PRON	PDAT	Case=Nom|Gender=Masc|Number=Plur|PronType=Dem	2	det	_	_	_
 2	Stellen	Stelle|Stellen	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	3	obj	_	_	_
-3	belegt	belegen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	prove.01	A1:4|AM-LOC:6	A1:4-4|AM-LOC:5-7
+3	belegt	belegen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	prove.01	A1:2|A0:4|AM-LOC:6	A1:2-2|A0:4-4|AM-LOC:5-7
 4	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	3	nsubj	_	_	_
 5	in	in	ADP	APPR	_	6	case	_	_	_
 6	ISO	ISO	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	3	obl	_	_	_
@@ -118150,7 +118117,7 @@
 # text = Schwere Schäden hinterließen die Erdbeben von 1781 und 1789, infolge derer viele der mittelalterlichen Türme verkleinert werden mussten.
 1	Schwere	schwer	ADJ	ADJA	Case=Nom|Gender=Masc|Number=Plur	2	amod	_	_	_
 2	Schäden	Schaden	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	3	obj	_	_	_
-3	hinterließen	hinterlassen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	0	root	leave.13	A1:2|A1:5	A1:1-2|A1:4-8
+3	hinterließen	hinterlassen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	0	root	leave.13	A1:2|A0:5	A1:1-2|A0:4-8
 4	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Plur|PronType=Art	5	det	_	_	_
 5	Erdbeben	Erdbeben	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	3	nsubj	_	_	_
 6	von	von	ADP	APPR	_	7	case	_	_	_
@@ -123959,7 +123926,7 @@
 1	Zahlreiche	zahlreich	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	4	nsubj	_	_	_
 2	dieser	dies	PRON	PDAT	Case=Gen|Gender=Neut|Number=Plur|PronType=Dem	3	det	_	_	_
 3	Werke	Werk	NOUN	NN	Case=Gen|Gender=Neut|Number=Plur	1	nmod	_	_	_
-4	spiegelten	spiegeln	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	0	root	reflect.01	A1:1|A1:6|AM-TMP:27	A1:1-3|A1:5-8|AM-TMP:27-27
+4	spiegelten	spiegeln	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	0	root	reflect.01	A0:1|A1:6|AM-TMP:27	A0:1-3|A1:5-8|AM-TMP:27-27
 5	seine	sein	DET	PPOSAT	Case=Acc|Gender=Fem|Gender[psor]=Masc,Neut|Number=Plur|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	6	det:poss	_	_	_
 6	Erfahrungen	Erfahrung	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	4	obj	_	_	_
 7	und	und	CCONJ	KON	_	8	cc	_	_	_
@@ -126380,7 +126347,7 @@
 1	Den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	3	det	_	_	_
 2	oberen	ober	ADJ	ADJA	Case=Acc|Gender=Masc|Number=Sing	3	amod	_	_	_
 3	Abschluss	Abschluß	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	4	obj	_	_	_
-4	bildet	bilden	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	be.01	A1:3|A1:6	A1:3-3|A1:6-6
+4	bildet	bilden	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	be.01	A2:3|A1:6	A2:3-3|A1:6-6
 5	eine	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	6	det	_	_	_
 6	Attika	Attika	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	4	nsubj	_	_	_
 7	.	.	PUNCT	$.	_	4	punct	_	_	_
@@ -126611,7 +126578,7 @@
 8	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	10	det	_	_	_
 9	sizilianischen	sizilianisch	ADJ	ADJA	Case=Dat|Gender=Masc|Number=Sing	10	amod	_	_	_
 10	Reichsteil	Reichsteil	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	6	nmod	_	_	_
-11	sahen	sehen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	0	root	see.01	A0:3|A1:13|A2:15	A0:2-8|A1:12-13|A2:14-23
+11	sahen	sehen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	0	root	see.01	A1:3|A0:13|A2:15	A1:2-8|A0:12-13|A2:14-23
 12	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Plur|PronType=Art	13	det	_	_	_
 13	Lombarden	Lombarde	NOUN	NN	Case=Nom|Gender=Fem|Number=Plur	11	nsubj	_	_	_
 14	als	als	ADP	KOKOM	_	15	case	_	_	_
@@ -126644,7 +126611,7 @@
 3	bei	bei	ADP	APPR	_	5	case	_	_	_
 4	den	der	DET	ART	Case=Dat|Number=Plur|PronType=Art	5	det	_	_	_
 5	Riverrats	Riverrats	PROPN	NN	Case=Dat|Gender=Neut|Number=Plur	2	nmod	_	_	_
-6	übernahm	übernehmen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	assume.01	A0:2|A1:8	A0:1-5|A1:7-8
+6	übernahm	übernehmen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	assume.01	A1:2|A0:7	A1:1-5|A0:7-7
 7	Horst	Horst	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	6	nsubj	_	_	_
 8	Valasek	Valasek	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	7	flat	_	_	_
 9	,	,	PUNCT	$,	_	27	punct	_	_	_
@@ -128791,7 +128758,7 @@
 4	Stunden	Stunde|Stunden	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	5	nmod	_	_	_
 5	dauernden	dauernd	ADJ	ADJA	Case=Acc|Gender=Fem|Number=Plur	6	amod	_	_	_
 6	Ruhephasen	Ruhephase	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	7	obj	_	_	_
-7	verbringen	verbringen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	0	root	spend.02	A0:6|A1:8|A2:17	A0:4-6|A1:8-8|A2:16-19
+7	verbringen	verbringen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	0	root	spend.02	A1:6|A0:8|A2:17	A1:4-6|A0:8-8|A2:16-19
 8	sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=3|PronType=Prs	7	nsubj	_	_	_
 9	eher	eher	ADV	ADV	_	7	advmod	_	_	_
 10	an	an	ADP	APPR	_	17	case	_	_	_
@@ -129343,7 +129310,7 @@
 10	und	und	CCONJ	KON	_	13	cc	_	_	_
 11	ihr	ihr	DET	PPOSAT	Case=Acc|Gender=Neut|Number=Sing|Poss=Yes	12	det:poss	_	_	_
 12	Filmdebüt	Filmdebüt	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	13	obj	_	_	_
-13	gab	geben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	4	conj	give.01	A0:12|A1:14|AM-TMP:18	A0:11-12|A1:14-14|AM-TMP:15-18
+13	gab	geben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	4	conj	give.01	A1:12|A0:14|AM-TMP:18	A1:11-12|A0:14-14|AM-TMP:15-18
 14	sie	sie	PRON	PPER	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	13	nsubj	_	_	_
 15-16	im	_	_	_	_	_	_	_	_	_
 15	in	in	ADP	APPR	_	18	case	_	_	_
@@ -130418,7 +130385,7 @@
 # sent_id = train-s6388
 # text = Plötzlich erreicht ihn eine Nachricht der Herrin, die ihn wieder hoffen lässt: Ulrich solle für die Dame eine Fahrt über das Meer wagen.
 1	Plötzlich	plötzlich	ADJ	ADJD	_	2	advmod	_	_	_
-2	erreicht	erreichen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	reach.01	AM-TMP:1|A1:3|A1:5	AM-TMP:1-1|A1:3-3|A1:5-5
+2	erreicht	erreichen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	reach.01	AM-TMP:1|A1:3|A0:5	AM-TMP:1-1|A1:3-3|A0:5-5
 3	ihn	er	PRON	PPER	Case=Acc|Gender=Masc|Number=Sing|Person=3|PronType=Prs	2	obj	_	_	_
 4	eine	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	5	det	_	_	_
 5	Nachricht	Nachricht	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	2	nsubj	_	_	_
@@ -135910,7 +135877,7 @@
 4	Verlauf	Verlauf	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	7	obl	_	_	_
 5	nach	nach	ADP	APPR	_	6	case	_	_	_
 6	Norden	Norden	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	4	nmod	_	_	_
-7	passiert	passieren	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	pass.02	AM-TMP:4|A0:10|A1:16	AM-TMP:2-4|A0:8-10|A1:16-16
+7	passiert	passieren	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	pass.02	AM-TMP:4|A1:10|A0:9	AM-TMP:2-4|A1:8-10|A0:9-9
 8	der	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	9	det	_	_	_
 9	Lech	Lech	PROPN	NN	Case=Nom|Gender=Masc|Number=Sing	7	nsubj	_	_	_
 10	Prem	Prem	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	7	obj	_	_	_
@@ -137555,7 +137522,7 @@
 # sent_id = train-s6696
 # text = Zuletzt segnet Hilde Agnes, und Dietrich bringt seine Tochter zu Heinrich, um ihn zur Annahme des Opfers zu bewegen.
 1	Zuletzt	zuletzt	ADV	ADV	_	2	advmod	_	_	_
-2	segnet	segnen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	bless.01	AM-TMP:1|A0:4	AM-TMP:1-1|A0:3-4
+2	segnet	segnen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	bless.01	AM-TMP:1|A1:4|A0:3	AM-TMP:1-1|A1:3-4|A0:3-3
 3	Hilde	Hilde	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	2	nsubj	_	_	_
 4	Agnes	Agnes	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	2	obj	_	_	_
 5	,	,	PUNCT	$,	_	8	punct	_	_	_
@@ -137675,7 +137642,7 @@
 11	milhamot	milhamot	PROPN	FM	Foreign=Yes	10	flat	_	_	_
 12	Adonai	Adonai	PROPN	NE	Case=Gen|Gender=Masc|Number=Sing	10	flat	_	_	_
 13	--	--	PUNCT	$(	_	4	punct	_	_	_
-14	untermauerte	untermauern	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	reinforce.01	A1:2|A1:15|A0:18	A1:1-2|A1:15-15|A0:16-18
+14	untermauerte	untermauern	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	reinforce.01	A1:2|A0:15|A2:18	A1:1-2|A0:15-15|A2:16-18
 15	er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	14	nsubj	_	_	_
 16	durch	durch	ADP	APPR	_	18	case	_	_	_
 17	eigene	eigen	ADJ	ADJA	Case=Acc|Gender=Fem|Number=Plur	18	amod	_	_	_
@@ -138452,7 +138419,7 @@
 1	Die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	3	det	_	_	_
 2	erste	erst	ADJ	ADJA	Case=Nom|Gender=Fem|Number=Sing	3	amod	_	_	_
 3	Runde	Runde	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	4	obj	_	_	_
-4	überstanden	überstehen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	0	root	exceed.01	A1:3|A1:6|AM-ADV:7|AM-MNR:9	A1:3-3|A1:6-6|AM-ADV:7-7|AM-MNR:8-9
+4	überstanden	überstehen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	0	root	exceed.01	A1:3|A0:6|AM-ADV:7|AM-MNR:9	A1:3-3|A0:6-6|AM-ADV:7-7|AM-MNR:8-9
 5	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Plur|PronType=Art	6	det	_	_	_
 6	Niederösterreicher	Niederösterreicher	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	4	nsubj	_	_	_
 7	nur	nur	ADV	ADV	_	4	advmod	_	_	_
@@ -140095,7 +140062,7 @@
 4	in	in	ADP	APPR	_	6	case	_	_	_
 5	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	6	det	_	_	_
 6	Politik	Politik	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	3	nmod	_	_	_
-7	setzte	setzen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	take.01	A1:3|A1:8|AM-TMP:26	A1:2-6|A1:8-9|AM-TMP:26-27
+7	setzte	setzen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	take.01	A1:3|A0:8|AM-TMP:26	A1:2-6|A0:8-9|AM-TMP:26-27
 8	Oddie	Oddie	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	7	nsubj	_	_	_
 9	1901	1901	NUM	CARD	NumType=Card	7	obl	_	_	_
 10	,	,	PUNCT	$,	_	26	punct	_	_	_
@@ -142873,38 +142840,6 @@
 13	Sonderkultur	Sonderkultur	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	0	root	_	_	_
 14	.	.	PUNCT	$.	_	13	punct	_	_	_
 
-# sent_id = train-s6918
-# text = Das Wappen zeigt im silbernen Schild ein schräglinker mit drei sechsblätterigen, roten, mit goldenen Butzen und grünen Blättern versehenen Rosen belegter, schwarzer Balken.
-1	Das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	2	det	_	_	_
-2	Wappen	Wappen	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	3	obj	_	_	_
-3	zeigt	zeigen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	show.01	A0:2|AM-LOC:7	A0:1-2|AM-LOC:4-7
-4-5	im	_	_	_	_	_	_	_	_	_
-4	in	in	ADP	APPR	_	7	case	_	_	_
-5	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	7	det	_	_	_
-6	silbernen	silbern	ADJ	ADJA	Case=Dat|Gender=Neut|Number=Sing	7	amod	_	_	_
-7	Schild	Schild	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	3	obl	_	_	_
-8	ein	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	27	det	_	_	_
-9	schräglinker	schräglinker	ADJ	NN	Case=Nom|Gender=Masc|Number=Sing	27	amod	_	_	_
-10	mit	mit	ADP	APPR	_	23	case	_	_	_
-11	drei	drei	NUM	CARD	NumType=Card	23	nummod	_	_	_
-12	sechsblätterigen	sechsblätterigen	ADJ	ADJA	Case=Dat|Gender=Neut|Number=Plur	23	amod	_	_	_
-13	,	,	PUNCT	$,	_	12	punct	_	_	_
-14	roten	rot	ADJ	ADJA	Case=Acc|Gender=Fem|Number=Plur	23	amod	_	_	_
-15	,	,	PUNCT	$,	_	14	punct	_	_	_
-16	mit	mit	ADP	APPR	_	18	case	_	_	_
-17	goldenen	golden	ADJ	ADJA	Case=Dat|Gender=Masc|Number=Plur	18	amod	_	_	_
-18	Butzen	Butzen	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	22	nmod	_	_	_
-19	und	und	CCONJ	KON	_	21	cc	_	_	_
-20	grünen	grün	ADJ	ADJA	Case=Dat|Gender=Neut|Number=Plur	21	amod	_	_	_
-21	Blättern	Blatt|Blättern	NOUN	NN	Case=Dat|Gender=Neut|Number=Plur	18	conj	_	_	_
-22	versehenen	versehen	ADJ	ADJA	Case=Dat|Gender=Fem|Number=Plur	23	amod	_	_	_
-23	Rosen	Rose	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	24	nmod	_	_	_
-24	belegter	belegter	ADJ	ADJA	Case=Gen|Gender=Fem|Number=Plur	27	amod	_	_	_
-25	,	,	PUNCT	$,	_	24	punct	_	_	_
-26	schwarzer	schwarz	ADJ	ADJA	Case=Gen|Gender=Fem|Number=Plur	27	amod	_	_	_
-27	Balken	Balken	NOUN	NN	Case=Gen|Gender=Fem|Number=Plur	3	nsubj	_	_	_
-28	.	.	PUNCT	$.	_	3	punct	_	_	_
-
 # sent_id = train-s6919
 # text = Im Zweiten Weltkrieg wurde das Filmstudio 1945 durch einen Bombentreffer zerstört und zwei Jahre später nach inzwischen verschwundenen Plänen wiederaufgebaut.
 1-2	Im	_	_	_	_	_	_	_	_	_
@@ -143296,7 +143231,7 @@
 4	an	an	ADP	APPR	_	6	case	_	_	_
 5	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	6	det	_	_	_
 6	Kuppe	Kuppe	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	2	obl	_	_	_
-7	führt	führen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	pass.02	A1:21|A1:38	A1:21-21|A1:38-38
+7	führt	führen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	pass.02	A1:38	A1:38-38
 8	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	21	det	_	_	_
 9-10	am	_	_	_	_	_	_	_	_	_
 9	an	an	ADP	APPR	_	12	case	_	_	_
@@ -145923,7 +145858,7 @@
 14	und	und	CCONJ	KON	_	15	cc	_	_	_
 15	Rückwand	Rückwand	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	12	conj	_	_	_
 16	hingegen	hingegen	ADV	ADV	_	12	advmod	_	_	_
-17	bildeten	bilden	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	10	conj	form.02	A1:20	A1:19-20
+17	bildeten	bilden	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	10	conj	form.02	A2:12|A1:20	A2:12-12|A1:19-20
 18	dunkelblau	dunkelblau	ADJ	ADJD	_	19	advmod	_	_	_
 19	lackierte	lackiert	ADJ	ADJA	Case=Nom|Gender=Fem|Number=Sing	20	amod	_	_	_
 20	Bleche	Blech	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	17	nsubj	_	_	_
@@ -153036,7 +152971,7 @@
 2	Hauptproduktionsbereich	Hauptproduktionsbereich	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	5	obj	_	_	_
 3	für	für	ADP	APPR	_	4	case	_	_	_
 4	Hanffasern	Hanffaser	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	2	nmod	_	_	_
-5	stellen	stellen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	0	root	be.01	A1:2|A1:6	A1:2-3|A1:6-6
+5	stellen	stellen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	0	root	be.01	A2:2|A1:6	A2:2-3|A1:6-6
 6	Spezialpapiere	Spezialpapier	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	5	nsubj	_	_	_
 7	,	,	PUNCT	$,	_	13	punct	_	_	_
 8	darunter	darunter	ADV	PAV	_	13	advmod	_	_	_
@@ -155972,7 +155907,7 @@
 # text = Folgende Übersicht zeigt die jeweilige Zugehörigkeit des Bezirksamtes Bretten.
 1	Folgende	folgend	ADJ	ADJA	Case=Nom|Gender=Fem|Number=Sing	2	amod	_	_	_
 2	Übersicht	Übersicht	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	3	nsubj	_	_	_
-3	zeigt	zeigen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	show.01	A1:2|A0:6	A1:2-2|A0:6-6
+3	zeigt	zeigen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	show.01	A0:2|A1:6	A0:2-2|A1:6-6
 4	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	6	det	_	_	_
 5	jeweilige	jeweilig	ADJ	ADJA	Case=Acc|Gender=Fem|Number=Sing	6	amod	_	_	_
 6	Zugehörigkeit	Zugehörigkeit	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	3	obj	_	_	_
@@ -157383,7 +157318,7 @@
 8	sieben	sieben	NOUN	CARD	NumType=Card	11	nsubj	_	_	_
 9	die	der	DET	ART	Case=Nom|Number=Plur|PronType=Art	10	det	_	_	_
 10	Eltern	Eltern	NOUN	NN	Case=Nom|Number=Plur	11	obj	_	_	_
-11	überlebten	überleben	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	4	acl	survive.01	A1:4|A0:10	A1:3-4|A0:10-10
+11	überlebten	überleben	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	4	acl	survive.01	A0:8|A1:10	A0:8-8|A1:10-10
 12	.	.	PUNCT	$.	_	2	punct	_	_	_
 
 # sent_id = train-s7559
@@ -162056,7 +161991,7 @@
 12	de	de	PROPN	NE	Foreign=Yes	8	flat	_	_	_
 13	-	-	PUNCT	$(	_	8	punct	_	_	_
 14	Fressengeas	Fressengeas	PROPN	NE	Foreign=Yes	8	flat	_	_	_
-15	stellt	stellen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	be.01	A0:2|A1:17|A1:19	A0:1-11|A1:16-17|A1:19-19
+15	stellt	stellen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	be.01	A2:2|A1:17	A2:1-11|A1:16-17
 16	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	17	det	_	_	_
 17	Queue	Queue	PROPN	NN	Foreign=Yes	15	nsubj	_	_	_
 18	d'	d'	PROPN	NE	Foreign=Yes	17	flat	_	_	_
@@ -172869,7 +172804,7 @@
 2	kann	können	AUX	VMFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	5	aux	_	_	_
 3	allerdings	allerdings	ADV	ADV	_	5	advmod	_	_	_
 4	Cassidy	Cassidy	PROPN	NE	Case=Dat|Gender=Masc|Number=Sing	5	nsubj	_	_	_
-5	verhindern	verhindern	VERB	VVINF	VerbForm=Inf	0	root	prevent.01	A0:1|AM-MOD:2|AM-DIS:3|A1:4	A0:1-1|AM-MOD:2-2|AM-DIS:3-3|A1:4-4
+5	verhindern	verhindern	VERB	VVINF	VerbForm=Inf	0	root	prevent.01	A1:1|AM-MOD:2|AM-DIS:3|A0:4	A1:1-1|AM-MOD:2-2|AM-DIS:3-3|A0:4-4
 6	,	,	PUNCT	$,	_	12	punct	_	_	_
 7	die	der	PRON	PRELS	Case=Nom|Gender=Fem|Number=Sing|PronType=Rel	12	nsubj	_	_	_
 8	gerade	gerade	ADV	ADV	_	12	advmod	_	_	_
@@ -174753,7 +174688,7 @@
 # text = Diese Rakete trugen die Boote der Klasse bis zum Ende ihrer Dienstzeit.
 1	Diese	dies	DET	PDAT	Case=Nom|Gender=Fem|Number=Sing|PronType=Dem	2	det	_	_	_
 2	Rakete	Rakete	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	3	obj	_	_	_
-3	trugen	tragen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	0	root	carry.01	A0:2|A1:5|AM-TMP:11	A0:1-2|A1:4-7|AM-TMP:10-13
+3	trugen	tragen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	0	root	carry.01	A1:2|A0:5|AM-TMP:11	A1:1-2|A0:4-7|AM-TMP:10-13
 4	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Plur|PronType=Art	5	det	_	_	_
 5	Boote	Boot	NOUN	NN	Case=Acc|Gender=Neut|Number=Plur	3	nsubj	_	_	_
 6	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	7	det	_	_	_
@@ -175221,7 +175156,7 @@
 6	in	in	ADP	APPR	_	8	case	_	_	_
 7	34	34	NUM	CARD	NumType=Card	8	nummod	_	_	_
 8	Zügen	Zug	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	9	obl	_	_	_
-9	gewinnen	gewinnen	VERB	VVINF	VerbForm=Inf	0	root	win.01	AM-MNR:2|AM-MOD:3|A0:5	AM-MNR:1-2|AM-MOD:3-3|A0:4-5
+9	gewinnen	gewinnen	VERB	VVINF	VerbForm=Inf	0	root	win.01	A0:1|AM-MOD:3|A1:5	A0:1-1|AM-MOD:3-3|A1:4-5
 10	.	.	PUNCT	$.	_	9	punct	_	_	_
 
 # sent_id = train-s8369
@@ -179007,7 +178942,7 @@
 6	1927	1927	NUM	CARD	NumType=Card	4	nmod	_	_	_
 7	bis	bis	ADP	APPR	_	8	case	_	_	_
 8	1997	1997	NUM	CARD	NumType=Card	4	nmod	_	_	_
-9	bieten	bieten	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	0	root	provide.01	A0:4|A0:16	A0:4-4|A0:15-16
+9	bieten	bieten	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	0	root	provide.01	A1:4|A0:16	A1:4-4|A0:15-16
 10	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Masc|Number=Plur|PronType=Art	16	det	_	_	_
 11	bei	bei	ADP	APPR	_	12	case	_	_	_
 12	Hartmann	Hartmann	PROPN	NE	Case=Dat|Gender=Masc|Number=Sing	15	nmod	_	_	_
@@ -180511,7 +180446,7 @@
 # sent_id = train-s8595
 # text = Das bewiesen vor allem seine unzutreffenden Berichte vor der Schlacht von Kursk im Juli 1943."
 1	Das	der	PRON	PDS	Case=Acc|Gender=Neut|Number=Sing|PronType=Dem	2	nsubj	_	_	_
-2	bewiesen	beweisen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	0	root	show.01	A1:1|A1:7	A1:1-1|A1:6-7
+2	bewiesen	beweisen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	0	root	show.01	A1:1|A0:7	A1:1-1|A0:6-7
 3	vor	vor	ADP	APPR	_	4	case	_	_	_
 4	allem	alle	PRON	PIS	Case=Dat|Definite=Ind|Gender=Neut|Number=Sing|PronType=Ind	2	obl	_	_	_
 5	seine	sein	DET	PPOSAT	Case=Acc|Gender=Masc|Gender[psor]=Masc,Neut|Number=Plur|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	7	det:poss	_	_	_
@@ -180588,7 +180523,7 @@
 5	Ehemann	Ehemann	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	8	obl	_	_	_
 6	Paul	Paul	PROPN	NE	Case=Dat|Gender=Masc|Number=Sing	5	appos	_	_	_
 7	Morley	Morley	PROPN	NE	Case=Dat|Gender=Masc|Number=Sing	6	flat	_	_	_
-8	hat	haben	VERB	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	have.03	AM-MNR:5|A1:9|A1:11	AM-MNR:1-7|A1:9-9|A1:10-11
+8	hat	haben	VERB	VAFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	have.03	AM-MNR:5|A0:9|A1:11	AM-MNR:1-7|A0:9-9|A1:10-11
 9	Brücken	Brücke	PROPN	NN	Case=Acc|Gender=Fem|Number=Plur	8	nsubj	_	_	_
 10	ein	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Neut|Number=Sing|PronType=Art	11	det	_	_	_
 11	Kind	Kind	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	8	obj	_	_	_
@@ -184728,7 +184663,7 @@
 # text = Das Albumcover gestalteten Jim Rakete und Roman Stolz.
 1	Das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	2	det	_	_	_
 2	Albumcover	Albumcover	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	3	obj	_	_	_
-3	gestalteten	gestalten	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	0	root	paint.01	A0:2|A1:5	A0:1-2|A1:4-8
+3	gestalteten	gestalten	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	0	root	paint.01	A1:2|A0:4	A1:1-2|A0:4-4
 4	Jim	Jim	PROPN	NE	Case=Gen|Gender=Masc|Number=Sing	3	nsubj	_	_	_
 5	Rakete	Rakete	PROPN	NN	Case=Nom|Gender=Fem|Number=Sing	4	flat	_	_	_
 6	und	und	CCONJ	KON	_	7	cc	_	_	_
@@ -185195,7 +185130,7 @@
 6	Front	Front	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	7	obl	_	_	_
 7	kämpfte	kämpfen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	9	advcl	fight.01	AM-TMP:1|A0:2|AM-TMP:3|AM-LOC:6	AM-TMP:1-1|A0:2-2|AM-TMP:3-3|AM-LOC:4-6
 8	,	,	PUNCT	$,	_	7	punct	_	_	_
-9	erreichte	erreichen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	get.01	AM-TMP:7|A0:10	AM-TMP:6-7|A0:10-10
+9	erreichte	erreichen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	get.01	AM-TMP:7|A1:10|A0:12	AM-TMP:6-7|A1:10-10|A0:12-12
 10	ihn	er	PRON	PPER	Case=Acc|Gender=Masc|Number=Sing|Person=3|PronType=Prs	9	obj	_	_	_
 11	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	12	det	_	_	_
 12	Nachricht	Nachricht	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	9	nsubj	_	_	_
@@ -187150,7 +187085,7 @@
 # sent_id = train-s8878
 # text = Hupfeld besuchte das Königliche Gymnasium in Fulda und durchlief eine kaufmännische Ausbildung in Köln.
 1	Hupfeld	Hupfeld	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	2	nsubj	_	_	_
-2	besuchte	besuchen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	attend.01	A1:1|A1:5|AM-LOC:7	A1:1-1|A1:3-5|AM-LOC:6-7
+2	besuchte	besuchen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	attend.01	A0:1|A1:5|AM-LOC:7	A0:1-1|A1:3-5|AM-LOC:6-7
 3	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	5	det	_	_	_
 4	Königliche	königlich	PROPN	ADJA	Case=Acc|Gender=Neut|Number=Sing	5	amod	_	_	_
 5	Gymnasium	Gymnasium	PROPN	NN	Case=Acc|Gender=Neut|Number=Sing	2	obj	_	_	_
@@ -197229,7 +197164,7 @@
 # text = Das Lied stellt das Finale der Rock - Oper Tommy von The Who dar.
 1	Das	der	DET	ART	Case=Nom|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	2	det	_	_	_
 2	Lied	Lied	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	3	nsubj	_	_	_
-3	stellt	stellen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	be.01	A1:2|A1:5	A1:1-2|A1:5-13
+3	stellt	stellen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	be.01	A1:2|A2:5	A1:1-2|A2:5-13
 4	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	5	det	_	_	_
 5	Finale	Finale	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	3	obj	_	_	_
 6	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Plur|PronType=Art	7	det	_	_	_
@@ -197666,7 +197601,7 @@
 1	Nach	nach	ADP	APPR	_	3	case	_	_	_
 2	ihren	ihr	DET	PPOSAT	Case=Dat|Gender=Fem|Number=Plur|Person=3|Poss=Yes|PronType=Prs	3	det:poss	_	_	_
 3	Angaben	Angabe	NOUN	NN	Case=Dat|Gender=Fem|Number=Plur	4	obl	_	_	_
-4	enthält	enthalten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	contain.01	AM-ADV:3|A0:7|A1:19	AM-ADV:3-3|A0:7-7|A1:19-20
+4	enthält	enthalten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	contain.01	AM-ADV:3|A0:5|A1:7	AM-ADV:3-3|A0:5-5|A1:7-7
 5	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	4	nsubj	_	_	_
 6	zwölf	zwölf	NUM	CARD	NumType=Card	7	nummod	_	_	_
 7	Titel	Titel	NOUN	NN	Case=Acc|Gender=Masc|Number=Plur	4	obj	_	_	_
@@ -206478,7 +206413,7 @@
 3	in	in	ADP	APPR	_	5	case	_	_	_
 4	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	5	det	_	_	_
 5	Pfalz	Pfalz	PROPN	NE	Case=Dat|Gender=Fem|Number=Sing	2	nmod	_	_	_
-6	unterhält	unterhalten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	have.03	AM-LOC:2|A1:7|A1:9	AM-LOC:1-5|A1:7-7|A1:9-9
+6	unterhält	unterhalten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	have.03	AM-LOC:2|A0:7|A1:9	AM-LOC:1-5|A0:7-7|A1:9-9
 7	es	es	PRON	PPER	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	6	nsubj	_	_	_
 8	Auswärtige	auswärtig	ADJ	ADJA	Case=Acc|Gender=Fem|Number=Plur	9	amod	_	_	_
 9	Kammern	Kammer	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	6	obj	_	_	_
@@ -210753,7 +210688,7 @@
 # sent_id = train-s9897
 # text = Starz bestellte dann eine zweite Staffel mit weiteren 13 Folgen.
 1	Starz	Starz	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	2	nsubj	_	_	_
-2	bestellte	bestellen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	order.02	A1:1|AM-TMP:3|A1:6	A1:1-1|AM-TMP:3-3|A1:6-6
+2	bestellte	bestellen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	order.02	A0:1|AM-TMP:3|A1:6	A0:1-1|AM-TMP:3-3|A1:6-6
 3	dann	dann	ADV	ADV	_	2	advmod	_	_	_
 4	eine	ein	DET	ART	Case=Acc|Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	6	det	_	_	_
 5	zweite	zweit	ADJ	ADJA	Case=Nom|Gender=Fem|Number=Sing	6	amod	_	_	_
@@ -210977,7 +210912,7 @@
 3	Abschluss	Abschluß	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	6	obj	_	_	_
 4	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	5	det	_	_	_
 5	Hochchores	Hochchores	NOUN	NN	Case=Gen|Gender=Neut|Number=Sing	3	nmod	_	_	_
-6	bildet	bilden	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	be.01	A1:3|A1:9	A1:1-5|A1:9-12
+6	bildet	bilden	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	be.01	A2:3|A1:9	A2:1-5|A1:9-12
 7	ein	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Neut|Number=Sing|PronType=Art	9	det	_	_	_
 8	großes	groß	ADJ	ADJA	Case=Nom|Gender=Neut|Number=Sing	9	amod	_	_	_
 9	Ostfenster	Ostfenster	NOUN	NN	Case=Nom|Gender=Neut|Number=Sing	6	nsubj	_	_	_
@@ -212409,7 +212344,7 @@
 22	vor	vor	ADP	APPR	_	24	case	_	_	_
 23	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	24	det	_	_	_
 24	Stalinisierung	Stalinisierung	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	25	obl	_	_	_
-25	bewahren	bewahren	VERB	VVINF	VerbForm=Inf	0	root	safeguard.01	A1:3|AM-MOD:17|A0:21|AM-TMP:24|AM-MOD:26	A1:3-5|AM-MOD:17-17|A0:19-21|AM-TMP:22-24|AM-MOD:26-26
+25	bewahren	bewahren	VERB	VVINF	VerbForm=Inf	0	root	safeguard.01	A0:3|AM-MOD:17|A1:21|A2:24|AM-MOD:26	A0:3-5|AM-MOD:17-17|A1:19-21|A2:22-24|AM-MOD:26-26
 26	können	können	AUX	VMINF	VerbForm=Inf	25	aux	_	_	_
 27	.	.	PUNCT	$.	_	25	punct	_	_	_
 
@@ -213573,7 +213508,7 @@
 # text = Den Altar krönt ein Auszug, auf dem Maria Magdalena kniet.
 1	Den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	2	det	_	_	_
 2	Altar	Altar	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	3	obj	_	_	_
-3	krönt	krönen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	give.01	A1:2|A1:5	A1:1-2|A1:5-5
+3	krönt	krönen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	give.01	A1:2|A0:5	A1:1-2|A0:5-5
 4	ein	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	5	det	_	_	_
 5	Auszug	Auszug	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	3	nsubj	_	_	_
 6	,	,	PUNCT	$,	_	11	punct	_	_	_
@@ -216757,7 +216692,7 @@
 7	Bandnamen	Bandname	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	8	nmod	_	_	_
 8	veröffentlichten	veröffentlicht	ADJ	ADJA	Case=Dat|Gender=Neut|Number=Sing	9	amod	_	_	_
 9	Alben	Album	NOUN	NN	Case=Dat|Gender=Neut|Number=Sing	10	obj	_	_	_
-10	produzierte	produzieren	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	produce.01	A1:11	A1:11-11
+10	produzierte	produzieren	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	produce.01	A1:9|A0:11	A1:9-9|A0:11-11
 11	Orzabal	Orzabal	PROPN	NN	Case=Nom|Gender=Neut|Number=Sing	10	nsubj	_	_	_
 12	allein	allein	ADJ	ADV	_	10	advmod	_	_	_
 13	.	.	PUNCT	$.	_	10	punct	_	_	_
@@ -217200,7 +217135,7 @@
 3	Motorräder	Motorrad	NOUN	NN	Case=Nom|Gender=Neut|Number=Plur	6	nsubj	_	_	_
 4	von	von	ADP	APPR	_	5	case	_	_	_
 5	Honda	Honda	PROPN	NN	Case=Dat|Gender=Neut|Number=Sing	3	nmod	_	_	_
-6	trugen	tragen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	0	root	bear.01	AM-DIS:1|A0:3|A0:8|A1:9|AM-PRP:12	AM-DIS:1-1|A0:2-5|A0:8-8|A1:9-9|AM-PRP:12-12
+6	trugen	tragen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	0	root	bear.01	AM-DIS:1|A0:3|A1:8|AM-PRP:12	AM-DIS:1-1|A0:2-5|A1:8-8|AM-PRP:12-12
 7	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	8	det	_	_	_
 8	Kürzel	Kürzel	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	6	obj	_	_	_
 9	CBX	CBX	PROPN	NE	Case=Acc|Gender=Neut|Number=Sing	8	appos	_	_	_
@@ -217213,7 +217148,7 @@
 # sent_id = train-s10169
 # text = Weiler teilt sich sein bekanntestes Geotop mit Oberreute.
 1	Weiler	Weiler	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	2	nsubj	_	_	_
-2	teilt	teilen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	share.01	AM-DIS:1|A0:6	AM-DIS:1-1|A0:6-6
+2	teilt	teilen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	share.01	A0:1|A1:6	A0:1-1|A1:6-6
 3	sich	er|es|sie	PRON	PRF	Case=Acc|Number=Sing|Person=3|PronType=Prs|Reflex=Yes	2	iobj	_	_	_
 4	sein	sein	DET	PPOSAT	Case=Nom|Gender=Neut|Gender[psor]=Masc,Neut|Number=Sing|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	6	det:poss	_	_	_
 5	bekanntestes	bekannt	ADJ	ADJA	Case=Nom|Gender=Neut|Number=Sing	6	amod	_	_	_
@@ -218474,7 +218409,7 @@
 # text = Aber irgendwie führte ihn sein Weg wieder zurück zum Sport, und bei den US - Trials belegte er den dritten Platz über 400 Meter.
 1	Aber	aber	ADV	KON	_	3	advmod	_	_	_
 2	irgendwie	irgendwie	ADV	ADV	_	3	advmod	_	_	_
-3	führte	führen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	take.01	AM-DIS:1|AM-MNR:2|A1:4|A1:6|AM-DIR:8	AM-DIS:1-1|AM-MNR:2-2|A1:4-4|A1:5-6|AM-DIR:8-8
+3	führte	führen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	take.01	AM-DIS:1|AM-MNR:2|A1:4|A0:6|AM-DIR:8	AM-DIS:1-1|AM-MNR:2-2|A1:4-4|A0:5-6|AM-DIR:8-8
 4	ihn	er	PRON	PPER	Case=Acc|Gender=Masc|Number=Sing|Person=3|PronType=Prs	3	obj	_	_	_
 5	sein	sein	DET	PPOSAT	Case=Nom|Gender=Masc|Gender[psor]=Masc,Neut|Number=Sing|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	6	det:poss	_	_	_
 6	Weg	Weg	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	3	nsubj	_	_	_
@@ -219949,7 +219884,7 @@
 1	Zu	zu	ADP	APPR	_	3	case	_	_	_
 2	dem	der	DET	ART	Case=Dat|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	3	det	_	_	_
 3	Schluss	Schluß	NOUN	NN	Case=Dat|Gender=Masc|Number=Sing	4	obl	_	_	_
-4	erschiesst	erschießen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	shoot.02	A0:6	A0:5-6
+4	erschiesst	erschießen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	shoot.02	A1:6|A0:5	A1:5-6|A0:5-5
 5	Vinnie	Vinnie	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	4	nsubj	_	_	_
 6	Spirit	Spirit	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	4	obj	_	_	_
 7	mit	mit	ADP	APPR	_	9	case	_	_	_
@@ -226261,7 +226196,7 @@
 6	höheres	hoch	ADJ	ADJA	Case=Acc|Gender=Neut|Number=Sing	8	amod	_	_	_
 7	politisches	politisch	ADJ	ADJA	Case=Acc|Gender=Neut|Number=Sing	8	amod	_	_	_
 8	Mandat	Mandat	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	4	nmod	_	_	_
-9	vertrat	vertreten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	represent.01	AM-TMP:4|A1:10|A0:12|AM-TMP:14	AM-TMP:1-4|A1:10-10|A0:11-12|AM-TMP:13-14
+9	vertrat	vertreten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	represent.01	AM-TMP:4|A0:10|A1:12|AM-TMP:14	AM-TMP:1-4|A0:10-10|A1:11-12|AM-TMP:13-14
 10	Aspöck	Aspöck	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	9	nsubj	_	_	_
 11	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	12	det	_	_	_
 12	FPÖ	FPÖ	PROPN	NE	Case=Acc|Gender=Fem|Number=Sing	9	obj	_	_	_
@@ -229468,7 +229403,7 @@
 2	(	(	PUNCT	$(	_	3	punct	_	_	_
 3	2000	2000	PROPN	CARD	NumType=Card	1	nmod	_	_	_
 4	)	)	PUNCT	$(	_	3	punct	_	_	_
-5	lehnt	lehnen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	reject.01	AM-ADV:1|A0:7|AM-LOC:16	AM-ADV:1-1|A0:6-7|AM-LOC:9-16
+5	lehnt	lehnen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	reject.01	A0:1|A1:7|AM-LOC:16	A0:1-1|A1:6-7|AM-LOC:9-16
 6	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	7	det	_	_	_
 7	Einordnung	Einordnung	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	5	obj	_	_	_
 8	in	in	ADP	APPR	_	16	case	_	_	_
@@ -230845,7 +230780,7 @@
 # text = Diese Kulisse erweiterten sie mit verschiedenen eigenen Requisiten wie dem fiktiven Plattenladen Rüde Records und den Laternen.
 1	Diese	dies	PRON	PDAT	Case=Acc|Gender=Fem|Number=Sing|PronType=Dem	2	det	_	_	_
 2	Kulisse	Kulisse	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	3	obj	_	_	_
-3	erweiterten	erweitern	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	0	root	add.02	A0:2|A1:4|AM-MNR:8	A0:1-2|A1:4-4|AM-MNR:5-11
+3	erweiterten	erweitern	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	0	root	add.02	A1:2|A0:4|AM-MNR:8	A1:1-2|A0:4-4|AM-MNR:5-11
 4	sie	sie	PRON	PPER	Case=Nom|Number=Plur|Person=3|PronType=Prs	3	nsubj	_	_	_
 5	mit	mit	ADP	APPR	_	8	case	_	_	_
 6	verschiedenen	verschieden	ADJ	ADJA	Case=Dat|Gender=Fem|Number=Plur	8	amod	_	_	_
@@ -231680,7 +231615,7 @@
 # sent_id = train-s10818
 # text = Gemeinsam erstellten McClure und Morrison 1970 für MGM eine Drehbuchfassung des Romans, die mehrere hundert Seiten umfasste.
 1	Gemeinsam	gemeinsam	ADJ	ADJD	_	2	advmod	_	_	_
-2	erstellten	erstellen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	0	root	draft.01	AM-MNR:1|A1:3|AM-TMP:6|A1:10	AM-MNR:1-1|A1:3-3|AM-TMP:6-6|A1:10-10
+2	erstellten	erstellen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	0	root	draft.01	AM-MNR:1|A0:3|AM-TMP:6|A1:10	AM-MNR:1-1|A0:3-3|AM-TMP:6-6|A1:10-10
 3	McClure	McClure	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	2	nsubj	_	_	_
 4	und	und	CCONJ	KON	_	5	cc	_	_	_
 5	Morrison	Morrison	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	3	conj	_	_	_
@@ -236244,7 +236179,7 @@
 6	90	90	PROPN	NN	Case=Dat|Gender=Masc|Number=Plur	4	flat	_	_	_
 7	-	-	PUNCT	$(	_	8	punct	_	_	_
 8	Tonabnehmern	Tonabnehmern	NOUN	NN	Case=Dat|Gender=Masc|Number=Plur	4	flat	_	_	_
-9	bilden	bilden	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	0	root	be.01	A1:2|A1:13	A1:2-2|A1:13-14
+9	bilden	bilden	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	0	root	be.01	A2:2|A1:13	A2:2-2|A1:13-14
 10	ein	ein	NUM	ART	Case=Acc|Gender=Masc|Number=Sing|NumType=Card	13	nummod	_	_	_
 11	bis	bis	ADP	KON	_	12	case	_	_	_
 12	zwei	zwei	NUM	CARD	NumType=Card	13	nmod	_	_	_
@@ -239941,7 +239876,7 @@
 # text = Diese Partie sang sie im gleichen Jahr auch an der Volksoper Wien, später an der Nationaloper von Finnland.
 1	Diese	dies	PRON	PDAT	Case=Acc|Gender=Fem|Number=Sing|PronType=Dem	2	det	_	_	_
 2	Partie	Partie	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	3	obj	_	_	_
-3	sang	singen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	sing.01	A0:2|A1:4|AM-TMP:8|AM-LOC:12	A0:1-2|A1:4-4|AM-TMP:5-8|AM-LOC:10-13
+3	sang	singen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	sing.01	A1:2|A0:4|AM-TMP:8|AM-LOC:12	A1:1-2|A0:4-4|AM-TMP:5-8|AM-LOC:10-13
 4	sie	sie	PRON	PPER	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	3	nsubj	_	_	_
 5-6	im	_	_	_	_	_	_	_	_	_
 5	in	in	ADP	APPR	_	8	case	_	_	_
@@ -240290,7 +240225,7 @@
 6	für	für	ADP	APPR	_	8	case	_	_	_
 7	100	100	NUM	CARD	NumType=Card	8	nummod	_	_	_
 8	Personen	Person	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	5	nmod	_	_	_
-9	erwarteten	erwarten	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	0	root	expect.01	A0:2|A0:11	A0:2-8|A0:10-11
+9	erwarteten	erwarten	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	0	root	expect.01	A0:2|A1:11	A0:2-8|A1:10-11
 10	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	11	det	_	_	_
 11	Prinzessin	Prinzessin	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	9	obj	_	_	_
 12	,	,	PUNCT	$,	_	20	punct	_	_	_
@@ -250052,7 +249987,7 @@
 5	hatten	haben	AUX	VAFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	8	aux	_	_	_
 6	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	7	det	_	_	_
 7	Quelle	Quelle	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	8	obj	_	_	_
-8	beschrieben	beschreiben	VERB	VVPP	VerbForm=Part	0	root	describe.01	AM-TMP:1|A1:2|A1:7	AM-TMP:1-1|A1:2-4|A1:7-7
+8	beschrieben	beschreiben	VERB	VVPP	VerbForm=Part	0	root	describe.01	AM-TMP:1|A0:2|A1:7	AM-TMP:1-1|A0:2-4|A1:7-7
 9	.	.	PUNCT	$.	_	8	punct	_	_	_
 
 # sent_id = train-s11607
@@ -250811,7 +250746,7 @@
 15	es	es	PRON	PPER	Case=Acc|Gender=Neut|Number=Sing|Person=3|PronType=Prs	18	obj	_	_	_
 16	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	17	det	_	_	_
 17	Zeit	Zeit	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	18	nsubj	_	_	_
-18	erlaubt	erlauben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	12	advcl	permit.01	A1:17	A1:16-17
+18	erlaubt	erlauben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	12	advcl	permit.01	A1:15|A0:17	A1:15-15|A0:16-17
 19	.	.	PUNCT	$.	_	12	punct	_	_	_
 
 # sent_id = train-s11639
@@ -251071,7 +251006,7 @@
 3	Hintergrund	Hintergrund	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	6	obj	_	_	_
 4	des	der	DET	ART	Case=Gen|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	5	det	_	_	_
 5	Romans	Roman	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	3	nmod	_	_	_
-6	bildet	bilden	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	be.01	A1:8	A1:7-8
+6	bildet	bilden	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	be.01	A2:3|A1:8	A2:3-3|A1:7-8
 7	die	der	DET	ART	Case=Nom|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	8	det	_	_	_
 8	Besatzung	Besatzung	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	6	nsubj	_	_	_
 9	Islands	Island	PROPN	NE	Case=Gen|Gender=Neut|Number=Sing	8	nmod	_	_	_
@@ -251579,7 +251514,7 @@
 18	Malers	Maler	NOUN	NN	Case=Gen|Gender=Masc|Number=Sing	8	nmod	_	_	_
 19	Bruno	Bruno	PROPN	NE	Case=Gen|Gender=Masc|Number=Sing	18	appos	_	_	_
 20	Krauskopf	Krauskopf	PROPN	NE	Case=Gen|Gender=Masc|Number=Sing	19	flat	_	_	_
-21	erworben	erwerben	VERB	VVPP	VerbForm=Part	0	root	acquire.01	A1:1|AM-LOC:5|AM-TMP:6|A1:8	A1:1-1|AM-LOC:3-5|AM-TMP:6-6|A1:8-9
+21	erworben	erwerben	VERB	VVPP	VerbForm=Part	0	root	acquire.01	A0:1|AM-LOC:5|AM-TMP:6|A1:8	A0:1-1|AM-LOC:3-5|AM-TMP:6-6|A1:8-9
 22	.	.	PUNCT	$.	_	21	punct	_	_	_
 
 # sent_id = train-s11673
@@ -266577,7 +266512,7 @@
 2	ganz	ganz	ADJ	ADV	_	3	advmod	_	_	_
 3	persönlichen	persönlich	ADJ	ADJA	Case=Acc|Gender=Masc|Number=Sing	4	amod	_	_	_
 4	Stempel	Stempel	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	5	obj	_	_	_
-5	setzte	setzen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	set.01	A1:6|AM-ADV:7|AM-LOC:10	A1:6-6|AM-ADV:7-7|AM-LOC:10-10
+5	setzte	setzen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	set.01	A1:4|A0:6|AM-ADV:7|AM-LOC:10	A1:4-4|A0:6-6|AM-ADV:7-7|AM-LOC:10-10
 6	er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	5	nsubj	_	_	_
 7	besonders	besonders	ADV	ADV	_	10	advmod	_	_	_
 8	an	an	ADP	APPR	_	10	case	_	_	_
@@ -267793,7 +267728,7 @@
 # sent_id = train-s12360
 # text = Kunigunde heiratete Albrecht nach 1270.
 1	Kunigunde	Kunigunde	PROPN	NN	Case=Acc|Gender=Fem|Number=Sing	2	nsubj	_	_	_
-2	heiratete	heiraten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	marry.01	A1:1|A1:3|AM-TMP:5	A1:1-1|A1:3-3|AM-TMP:4-5
+2	heiratete	heiraten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	marry.01	A1:1|A2:3|AM-TMP:5	A1:1-1|A2:3-3|AM-TMP:4-5
 3	Albrecht	Albrecht	PROPN	NE	Case=Nom|Gender=Neut|Number=Sing	2	obj	_	_	_
 4	nach	nach	ADP	APPR	_	5	case	_	_	_
 5	1270	1270	NUM	CARD	NumType=Card	2	obl	_	_	_
@@ -268455,7 +268390,7 @@
 15	Hot	Hot	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	13	nmod	_	_	_
 16	in	in	ADP	APPR	_	17	case	_	_	_
 17	Here	Here	PROPN	NE	Case=Dat|Gender=Neut|Number=Sing	15	nmod	_	_	_
-18	spielt	spielen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	2	advcl	play.11	A0:10|AM-LOC:13|AM-LOC:17	A0:8-10|AM-LOC:13-15|AM-LOC:16-17
+18	spielt	spielen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	2	advcl	play.11	A1:10|A0:8|AM-LOC:13|AM-LOC:17	A1:8-10|A0:8-8|AM-LOC:13-15|AM-LOC:16-17
 19	.	.	PUNCT	$.	_	2	punct	_	_	_
 
 # sent_id = train-s12390
@@ -270011,7 +269946,7 @@
 # text = Zunehmende Kritik erntet zudem die gegenüber dem Nationalpark Bayerischer Wald deutlich schlechtere Finanzausstattung.
 1	Zunehmende	zunehmend	ADJ	ADJA	Case=Nom|Gender=Fem|Number=Sing	2	amod	_	_	_
 2	Kritik	Kritik	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	3	obj	_	_	_
-3	erntet	ernten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	perceive.01	A0:2|AM-DIS:4|A1:13	A0:2-2|AM-DIS:4-4|A1:13-13
+3	erntet	ernten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	perceive.01	A1:2|AM-DIS:4|A0:13	A1:2-2|AM-DIS:4-4|A0:13-13
 4	zudem	zudem	ADV	PAV	_	3	advmod	_	_	_
 5	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Plur|PronType=Art	13	det	_	_	_
 6	gegenüber	gegenüber	ADP	APPR	_	8	case	_	_	_
@@ -272740,7 +272675,7 @@
 10	gegen	gegen	ADP	APPR	_	11	case	_	_	_
 11	Murata	Murata	PROPN	NE	Case=Acc|Gender=Neut|Number=Sing	9	nmod	_	_	_
 12	,	,	PUNCT	$,	_	9	punct	_	_	_
-13	schlug	schlagen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	beat.03	AM-TMP:4|AM-TMP:9|A0:16|AM-TMP:17|AM-LOC:19|AM-LOC:24	AM-TMP:1-4|AM-TMP:6-11|A0:14-16|AM-TMP:17-17|AM-LOC:18-20|AM-LOC:21-24
+13	schlug	schlagen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	beat.03	AM-TMP:4|AM-TMP:9|A1:16|A0:14|AM-TMP:17|AM-LOC:19|AM-LOC:24	AM-TMP:1-4|AM-TMP:6-11|A1:14-16|A0:14-14|AM-TMP:17-17|AM-LOC:18-20|AM-LOC:21-24
 14	Jeff	Jeff	PROPN	NN	Case=Nom|Gender=Masc|Number=Sing	13	nsubj	_	_	_
 15	Chandler	Chandler	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	14	flat	_	_	_
 16	Muniz	Muniz	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	13	obj	_	_	_
@@ -274172,7 +274107,7 @@
 # text = Dieses Amt übte er von 1938 bis 1942 und später nochmals von 1946 bis 1954 aus.
 1	Dieses	dies	PRON	PDAT	Case=Acc|Gender=Neut|Number=Sing|PronType=Dem	2	det	_	_	_
 2	Amt	Amt	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	3	obj	_	_	_
-3	übte	üben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	exercise.01	A0:2|A1:4|AM-TMP:6	A0:1-2|A1:4-4|AM-TMP:5-8
+3	übte	üben	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	exercise.01	A1:2|A0:4|AM-TMP:6	A1:1-2|A0:4-4|AM-TMP:5-8
 4	er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	3	nsubj	_	_	_
 5	von	von	ADP	APPR	_	6	case	_	_	_
 6	1938	1938	NUM	CARD	NumType=Card	3	obl	_	_	_
@@ -274472,7 +274407,7 @@
 1	Ein	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	3	det	_	_	_
 2	fünfgleisiger	fünfgleisiger	ADJ	ADJA	Case=Nom|Gender=Masc|Number=Sing	3	amod	_	_	_
 3	Holzanbau	Holzanbau	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	4	nsubj	_	_	_
-4	ergänzte	ergänzen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	complement.01	A1:3|A1:6	A1:1-3|A1:5-6
+4	ergänzte	ergänzen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	complement.01	A0:3|A1:6	A0:1-3|A1:5-6
 5	das	der	DET	ART	Case=Acc|Definite=Def|Gender=Neut|Number=Sing|PronType=Art	6	det	_	_	_
 6	Ensemble	Ensemble	NOUN	NN	Case=Acc|Gender=Neut|Number=Sing	4	obj	_	_	_
 7	.	.	PUNCT	$.	_	4	punct	_	_	_
@@ -274653,7 +274588,7 @@
 3	Maria	Maria	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	2	appos	_	_	_
 4	Sibylla	Sibylla	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	3	flat	_	_	_
 5	Merian	Merian	PROPN	NE	Case=Nom|Gender=Fem|Number=Sing	3	flat	_	_	_
-6	unterrichtet	unterrichten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	teach.01	A0:2|A1:7|AM-TMP:10	A0:1-5|A1:7-7|AM-TMP:10-10
+6	unterrichtet	unterrichten	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	teach.01	A2:2|A0:7|A1:10	A2:1-5|A0:7-7|A1:10-10
 7	er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	6	nsubj	_	_	_
 8-9	im	_	_	_	_	_	_	_	_	_
 8	in	in	ADP	APPR	_	10	case	_	_	_
@@ -275102,7 +275037,7 @@
 10	in	in	ADP	APPR	_	12	case	_	_	_
 11	der	der	DET	ART	Case=Dat|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	12	det	_	_	_
 12	Bahnhofstraße	Bahnhofstraße	PROPN	NN	Case=Dat|Gender=Fem|Number=Sing	7	nmod	_	_	_
-13	wählte	wählen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	choose.01	A0:2|A1:14	A0:1-12|A1:14-14
+13	wählte	wählen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	choose.01	A1:2|A0:14	A1:1-12|A0:14-14
 14	Leheis	Leheis	NOUN	NN	Case=Nom|Gender=Masc|Number=Sing	13	nsubj	_	_	_
 15	als	als	ADP	KOKOM	_	16	case	_	_	_
 16	Wohn	Wohn	NOUN	TRUNC	_	13	obl	_	_	_
@@ -276862,7 +276797,7 @@
 4	Herren	Herr	NOUN	NN	Case=Gen|Gender=Masc|Number=Plur	2	nmod	_	_	_
 5	von	von	ADP	APPR	_	6	case	_	_	_
 6	Dobrčice	Dobrčice	PROPN	NE	Case=Dat|Number=Sing	4	nmod	_	_	_
-7	bildete	bilden	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	be.01	A1:2|A1:9	A1:1-6|A1:9-9
+7	bildete	bilden	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	be.01	A2:2|A1:9	A2:1-6|A1:9-9
 8	eine	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Fem|Number=Sing|PronType=Art	9	det	_	_	_
 9	Feste	Fest	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	7	nsubj	_	_	_
 10	,	,	PUNCT	$,	_	19	punct	_	_	_
@@ -279775,7 +279710,7 @@
 16	an	an	ADP	APPR	_	18	case	_	_	_
 17	erhöhter	erhöht	ADJ	ADJA	Case=Dat|Gender=Fem|Number=Sing	18	amod	_	_	_
 18	Position	Position	NOUN	NN	Case=Dat|Gender=Fem|Number=Sing	8	nmod	_	_	_
-19	ergänzen	ergänzen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	0	root	supplement.01	A1:5|A1:22	A1:5-6|A1:20-22
+19	ergänzen	ergänzen	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	0	root	supplement.01	A0:5|A1:22	A0:5-6|A1:20-22
 20	den	der	DET	ART	Case=Acc|Definite=Def|Gender=Masc|Number=Sing|PronType=Art	22	det	_	_	_
 21	zukünftigen	zukünftig	ADJ	ADJA	Case=Acc|Gender=Masc|Number=Sing	22	amod	_	_	_
 22	Festplatz	Festplatz	NOUN	NN	Case=Acc|Gender=Masc|Number=Sing	19	obj	_	_	_
@@ -283341,7 +283276,7 @@
 8	Conservatoire	Conservatoire	PROPN	NE	Foreign=Yes	2	nmod	_	_	_
 9	de	de	PROPN	NE	Foreign=Yes	8	flat	_	_	_
 10	Lausanne	Lausanne	PROPN	NE	Foreign=Yes	8	flat	_	_	_
-11	beendete	beenden	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	conclude.02	A0:2|A1:12|AM-TMP:13|A2:18	A0:1-10|A1:12-12|AM-TMP:13-13|A2:14-18
+11	beendete	beenden	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	conclude.02	A1:2|A0:12|AM-TMP:13|A2:18	A1:1-10|A0:12-12|AM-TMP:13-13|A2:14-18
 12	er	er	PRON	PPER	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	11	nsubj	_	_	_
 13	1996	1996	NUM	CARD	NumType=Card	11	obl	_	_	_
 14	mit	mit	ADP	APPR	_	17	case	_	_	_
@@ -283553,7 +283488,7 @@
 11	"	"	PUNCT	$(	_	10	punct	_	_	_
 12	bezichtigte	bezichtigen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	4	acl	accuse.01	A0:4|R-A0:6|A1:7|A2:10	A0:3-4|R-A0:6-6|A1:7-7|A2:8-10
 13	,	,	PUNCT	$,	_	12	punct	_	_	_
-14	nahm	nehmen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	find.01	AM-ADV:2|A0:15|AM-TMP:18|A1:25	AM-ADV:1-4|A0:15-15|AM-TMP:18-18|A1:24-25
+14	nahm	nehmen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	find.01	AM-ADV:2|A1:15|AM-TMP:18|A0:25	AM-ADV:1-4|A1:15-15|AM-TMP:18-18|A0:24-25
 15	ihn	er	PRON	PPER	Case=Acc|Gender=Masc|Number=Sing|Person=3|PronType=Prs	14	obj	_	_	_
 16-17	am	_	_	_	_	_	_	_	_	_
 16	an	an	ADP	APPR	_	18	case	_	_	_
@@ -287157,7 +287092,7 @@
 2	Basis	Basis	NOUN	NN	Case=Nom|Gender=Fem|Number=Sing	5	obj	_	_	_
 3	der	der	DET	ART	Case=Gen|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	4	det	_	_	_
 4	Wirtschaft	Wirtschaft	NOUN	NN	Case=Gen|Gender=Fem|Number=Sing	2	nmod	_	_	_
-5	bildet	bilden	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	be.01	A1:2|A1:7	A1:2-4|A1:6-8
+5	bildet	bilden	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	be.01	A2:2|A1:7	A2:2-4|A1:6-8
 6	die	der	DET	ART	Case=Acc|Definite=Def|Gender=Fem|Number=Sing|PronType=Art	7	det	_	_	_
 7	Viehwirtschaft	Viehwirtschaft	NOUN	NN	Case=Acc|Gender=Fem|Number=Sing	5	nsubj	_	_	_
 8	mit	mit	ADP	APPR	_	10	case	_	_	_
@@ -289582,7 +289517,7 @@
 10	und	und	CCONJ	KON	_	11	cc	_	_	_
 11	Schießhauer	Schießhauer	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	7	conj	_	_	_
 12	Wetterlampen	Wetterlampen	NOUN	NN	Case=Acc|Gender=Fem|Number=Plur	13	obj	_	_	_
-13	benutzen	benutzen	VERB	VVINF	VerbForm=Inf	0	root	use.01	A1:7|A1:12	A1:7-12|A1:7-12
+13	benutzen	benutzen	VERB	VVINF	VerbForm=Inf	0	root	use.01	A0:7|A1:12	A0:7-12|A1:7-12
 14	.	.	PUNCT	$.	_	13	punct	_	_	_
 
 # sent_id = train-s13276
@@ -289650,7 +289585,7 @@
 # sent_id = train-s13279
 # text = So überrascht sie z.B. ein Hurrikan.
 1	So	so	ADV	ADV	_	2	advmod	_	_	_
-2	überrascht	überraschen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	surprise.01	AM-DIS:1|A1:3|A1:6	AM-DIS:1-1|A1:3-3|A1:6-6
+2	überrascht	überraschen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	surprise.01	AM-DIS:1|A1:3|A0:6	AM-DIS:1-1|A1:3-3|A0:6-6
 3	sie	sie	PRON	PPER	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	2	obj	_	_	_
 4	z.B.	z.B.	ADV	ADV	_	6	advmod	_	_	_
 5	ein	ein	DET	ART	Case=Nom|Definite=Ind|Gender=Masc|Number=Sing|PronType=Art	6	det	_	_	_
@@ -293503,7 +293438,7 @@
 4	1985	1985	NUM	CARD	NumType=Card	3	nmod	_	_	_
 5	bis	bis	ADP	KON	_	6	case	_	_	_
 6	1988	1988	NUM	CARD	NumType=Card	3	nmod	_	_	_
-7	spielte	spielen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	play.11	AM-TMP:4|A0:9|AM-LOC:12	AM-TMP:2-6|A0:8-9|AM-LOC:10-15
+7	spielte	spielen	VERB	VVFIN	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	play.11	AM-TMP:4|A1:9|A0:8|AM-LOC:12	AM-TMP:2-6|A1:8-9|A0:8-8|AM-LOC:10-15
 8	Paulssen	Paulssen	PROPN	NE	Case=Nom|Gender=Masc|Number=Sing	7	nsubj	_	_	_
 9	Bass	Baß	NOUN	NE	Case=Nom|Gender=Masc|Number=Sing	7	obj	_	_	_
 10-11	im	_	_	_	_	_	_	_	_	_
@@ -309594,7 +309529,7 @@
 1	Speziell	speziell	ADJ	ADV	_	3	amod	_	_	_
 2	seine	sein	DET	PPOSAT	Case=Nom|Gender=Masc|Gender[psor]=Masc,Neut|Number=Plur|Number[psor]=Sing|Person=3|Poss=Yes|PronType=Prs	3	det:poss	_	_	_
 3	Kriegsnovellen	Kriegsnovellen	NOUN	NN	Case=Nom|Gender=Masc|Number=Plur	4	nsubj	_	_	_
-4	fanden	finden	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	0	root	reach.01	A1:3|AM-NEG:5|A1:8	A1:3-3|AM-NEG:5-5|A1:8-8
+4	fanden	finden	VERB	VVFIN	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	0	root	reach.01	A0:3|AM-NEG:5|A1:8	A0:3-3|AM-NEG:5-5|A1:8-8
 5	nicht	nicht	PART	PTKNEG	Polarity=Neg	4	advmod	_	_	_
 6	bei	bei	ADP	APPR	_	7	case	_	_	_
 7	allen	alle	PRON	PIAT	Case=Dat|Definite=Ind|Number=Plur|PronType=Ind	4	obl	_	_	_

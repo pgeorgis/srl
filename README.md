@@ -54,7 +54,7 @@ For example:
 ```
 
 ### Data Preparation
-The prepared train, validation, and test datasets are saved in this repository under [`data/`](./data/).
+The prepared train, validation, and test datasets are saved in this repository under [`data/`](./data/): the merged UD+UP files under [`data/original/`](./data/original/), and the semi-automatically corrected files used for model training and evaluation (see [Data Correction](#data-correction)) directly under `data/`.
 
 Source: https://github.com/UniversalPropositions/UP_German-GSD
 
@@ -64,6 +64,9 @@ python3 up2/merge_ud_up.py --input_ud=<ud_path_to_UD_German-GSD> --input_up=<up_
 ```
 
 The above command is to be run from within the cloned source repository after also cloning its dependencies and setting up the `up2` environment. See instructions in the source repository [`README`](https://github.com/UniversalPropositions/UP_German-GSD/blob/main/README.md) for details.
+
+### Data Correction
+The UP semantic labels of German-GSD are not hand-annotated: they are predictions of an SRL model trained on roles projected from English onto German translations of parallel corpora. This intermediate SRL model seems to have difficulty distinguishing agents/subjects (`A0`) and patients/objects (`A1`) in active transitive clauses where the object is fronted and appears before the subject and/or when the German nominative and accusative forms are identical (e.g. feminine, neuter, and plural NPs), e.g. *[Ihr Studium der Geschichte an der University of Florida]A1 schloss [sie]A0 1967 mit dem akademischen Grad Master of Arts ab.* In active transitive clauses of the training data, objects are labeled `A0` in 12.9% of clauses with the object first, but in only 0.4% of clauses with the subject first. Therefore, such incorrectly labeled roles of subjects and objects were semi-automatically corrected in the training/test/validation data before model training and evaluation.
 
 ## Model Inputs
 Inputs are purely text tokens, with the predicate marked in one of two ways (`predicate_marking` in the training config; saved with the model):
