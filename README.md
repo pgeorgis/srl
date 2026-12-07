@@ -114,7 +114,7 @@ This yields one training instance per predicate with a token sequence and a BIO 
 
 Three base models were fine-tuned and tested on the German SRL datasets (test set; the metrics and configs of each are saved under [`results/`](./results/)):
 - [`xlm-roberta-base`](https://huggingface.co/FacebookAI/xlm-roberta-base): multilingual model (100 languages) pre-trained on 2.5TB of filtered CommonCrawl data.
-- [`bert-base-german-cased`](https://huggingface.co/google-bert/bert-base-german-cased): monolingual German BERT model (by deepset) pre-trained on a German Wikipedia dump (6GB of raw txt files), the OpenLegalData dump (2.4 GB) and news articles (3.6 GB).
+- [`dbmdz/bert-base-german-cased`](https://huggingface.co/dbmdz/bert-base-german-cased): monolingual German BERT model pre-trained on a Wikipedia dump, the EU Bookshop corpus, Open Subtitles, CommonCrawl, ParaCrawl and News Crawl (16 GB, about 2.35 billion tokens).
 - [`liaad/srl-en_xlmr-base`](https://huggingface.co/liaad/srl-en_xlmr-base): `xlm-roberta-base` model fine-tuned on the English CoNLL formatted OntoNotes v5.0 semantic role labeling data.
 
 Trained with the default config (`span_mode: subtree`, `merge_multiword_tokens: true`, `predicate_marking: segment`; test data read the same way):
