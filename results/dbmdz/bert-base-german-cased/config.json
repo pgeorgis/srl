@@ -135,11 +135,12 @@
   "model_type": "bert",
   "num_attention_heads": 12,
   "num_hidden_layers": 12,
+  "output_past": true,
   "pad_token_id": 0,
   "srl_predicate_marking": "segment",
   "tie_word_embeddings": true,
   "transformers_version": "5.20.2",
   "type_vocab_size": 2,
   "use_cache": false,
-  "vocab_size": 30000
+  "vocab_size": 31102
 }

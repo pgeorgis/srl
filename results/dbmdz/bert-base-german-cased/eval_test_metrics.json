@@ -1,0 +1,333 @@
+{
+    "accuracy": 0.8485602429475687,
+    "precision": 0.7180579216354344,
+    "recall": 0.7854037267080746,
+    "f1": 0.7502224859092258,
+    "roles": {
+        "A0": {
+            "precision": 0.8316400580551524,
+            "recall": 0.8788343558282209,
+            "f1-score": 0.8545861297539149,
+            "support": 652.0
+        },
+        "A1": {
+            "precision": 0.7249575551782682,
+            "recall": 0.7756584922797457,
+            "f1-score": 0.7494515138218517,
+            "support": 1101.0
+        },
+        "A1-DSP": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 3.0
+        },
+        "A2": {
+            "precision": 0.503957783641161,
+            "recall": 0.6845878136200717,
+            "f1-score": 0.5805471124620061,
+            "support": 279.0
+        },
+        "A3": {
+            "precision": 0.6363636363636364,
+            "recall": 0.5833333333333334,
+            "f1-score": 0.6086956521739131,
+            "support": 12.0
+        },
+        "A4": {
+            "precision": 0.3333333333333333,
+            "recall": 0.5,
+            "f1-score": 0.4,
+            "support": 4.0
+        },
+        "AM-ADV": {
+            "precision": 0.552,
+            "recall": 0.6831683168316832,
+            "f1-score": 0.6106194690265486,
+            "support": 101.0
+        },
+        "AM-CAU": {
+            "precision": 0.56,
+            "recall": 0.7368421052631579,
+            "f1-score": 0.6363636363636364,
+            "support": 19.0
+        },
+        "AM-COM": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+        },
+        "AM-DIR": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 8.0
+        },
+        "AM-DIS": {
+            "precision": 0.78,
+            "recall": 0.78,
+            "f1-score": 0.78,
+            "support": 100.0
+        },
+        "AM-EXT": {
+            "precision": 0.2857142857142857,
+            "recall": 0.18181818181818182,
+            "f1-score": 0.2222222222222222,
+            "support": 11.0
+        },
+        "AM-LOC": {
+            "precision": 0.6842105263157895,
+            "recall": 0.75,
+            "f1-score": 0.7155963302752295,
+            "support": 156.0
+        },
+        "AM-MNR": {
+            "precision": 0.6033057851239669,
+            "recall": 0.7019230769230769,
+            "f1-score": 0.6488888888888888,
+            "support": 104.0
+        },
+        "AM-MOD": {
+            "precision": 0.8837209302325582,
+            "recall": 0.9440993788819876,
+            "f1-score": 0.912912912912913,
+            "support": 161.0
+        },
+        "AM-NEG": {
+            "precision": 0.78,
+            "recall": 0.7878787878787878,
+            "f1-score": 0.7839195979899497,
+            "support": 99.0
+        },
+        "AM-PRD": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 2.0
+        },
+        "AM-PRP": {
+            "precision": 0.38461538461538464,
+            "recall": 0.5,
+            "f1-score": 0.4347826086956522,
+            "support": 10.0
+        },
+        "AM-TMP": {
+            "precision": 0.7675070028011205,
+            "recall": 0.7965116279069767,
+            "f1-score": 0.7817403708987162,
+            "support": 344.0
+        },
+        "C-A1": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+        },
+        "R-A0": {
+            "precision": 0.6666666666666666,
+            "recall": 0.6923076923076923,
+            "f1-score": 0.6792452830188679,
+            "support": 26.0
+        },
+        "R-A1": {
+            "precision": 0.6666666666666666,
+            "recall": 0.8421052631578947,
+            "f1-score": 0.744186046511628,
+            "support": 19.0
+        },
+        "R-A2": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1-score": 0.6666666666666666,
+            "support": 2.0
+        },
+        "R-AM-LOC": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1-score": 0.888888888888889,
+            "support": 4.0
+        },
+        "R-AM-MNR": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+        },
+        "R-AM-TMP": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+        }
+    },
+    "head": {
+        "precision": 0.7862010221465077,
+        "recall": 0.8522622345337026,
+        "f1": 0.8178998670801949,
+        "roles": {
+            "A0": {
+                "precision": 0.8751814223512336,
+                "recall": 0.9108761329305136,
+                "f1-score": 0.8926720947446336,
+                "support": 662
+            },
+            "A1": {
+                "precision": 0.8251273344651953,
+                "recall": 0.8788426763110307,
+                "f1-score": 0.851138353765324,
+                "support": 1106
+            },
+            "A1-DSP": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 8
+            },
+            "A2": {
+                "precision": 0.6121372031662269,
+                "recall": 0.8197879858657244,
+                "f1-score": 0.7009063444108761,
+                "support": 283
+            },
+            "A3": {
+                "precision": 0.6363636363636364,
+                "recall": 0.5833333333333334,
+                "f1-score": 0.6086956521739131,
+                "support": 12
+            },
+            "A4": {
+                "precision": 0.3333333333333333,
+                "recall": 0.5,
+                "f1-score": 0.4,
+                "support": 4
+            },
+            "AM-ADV": {
+                "precision": 0.6,
+                "recall": 0.7425742574257426,
+                "f1-score": 0.6637168141592921,
+                "support": 101
+            },
+            "AM-CAU": {
+                "precision": 0.6,
+                "recall": 0.7894736842105263,
+                "f1-score": 0.6818181818181819,
+                "support": 19
+            },
+            "AM-COM": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 1
+            },
+            "AM-DIR": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 8
+            },
+            "AM-DIS": {
+                "precision": 0.78,
+                "recall": 0.78,
+                "f1-score": 0.78,
+                "support": 100
+            },
+            "AM-EXT": {
+                "precision": 0.2857142857142857,
+                "recall": 0.18181818181818182,
+                "f1-score": 0.2222222222222222,
+                "support": 11
+            },
+            "AM-LOC": {
+                "precision": 0.7192982456140351,
+                "recall": 0.7735849056603774,
+                "f1-score": 0.7454545454545455,
+                "support": 159
+            },
+            "AM-MNR": {
+                "precision": 0.6446280991735537,
+                "recall": 0.75,
+                "f1-score": 0.6933333333333332,
+                "support": 104
+            },
+            "AM-MOD": {
+                "precision": 0.8837209302325582,
+                "recall": 0.9440993788819876,
+                "f1-score": 0.912912912912913,
+                "support": 161
+            },
+            "AM-NEG": {
+                "precision": 0.87,
+                "recall": 0.87,
+                "f1-score": 0.87,
+                "support": 100
+            },
+            "AM-PRD": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 2
+            },
+            "AM-PRP": {
+                "precision": 0.38461538461538464,
+                "recall": 0.5,
+                "f1-score": 0.4347826086956522,
+                "support": 10
+            },
+            "AM-TMP": {
+                "precision": 0.8319327731092437,
+                "recall": 0.8608695652173913,
+                "f1-score": 0.8461538461538463,
+                "support": 345
+            },
+            "C-A1": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 1
+            },
+            "R-A0": {
+                "precision": 0.7037037037037037,
+                "recall": 0.7307692307692307,
+                "f1-score": 0.7169811320754716,
+                "support": 26
+            },
+            "R-A1": {
+                "precision": 0.6666666666666666,
+                "recall": 0.8421052631578947,
+                "f1-score": 0.744186046511628,
+                "support": 19
+            },
+            "R-A2": {
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1-score": 0.6666666666666666,
+                "support": 2
+            },
+            "R-AM-LOC": {
+                "precision": 0.8,
+                "recall": 1.0,
+                "f1-score": 0.888888888888889,
+                "support": 4
+            },
+            "R-AM-MNR": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 0
+            },
+            "R-AM-TMP": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 1
+            }
+        }
+    },
+    "examples": 1352,
+    "data": {
+        "path": "data/de_gsd-ud-up-test.conllup",
+        "span_mode": "subtree",
+        "merge_multiword_tokens": true
+    }
+}
